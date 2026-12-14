@@ -1,0 +1,18 @@
+<view class="coach-tabbar">
+  <view class="ct-item {{current === 'workbench' ? 'ct-on' : ''}}" data-key="workbench" bindtap="onTap">
+    <view class="ct-icon"><text class="iconfont icon-grid"></text></view>
+    <view class="ct-label">工作台</view>
+  </view>
+  <view class="ct-item {{current === 'bookings' ? 'ct-on' : ''}}" data-key="bookings" bindtap="onTap">
+    <view class="ct-icon"><text class="iconfont icon-calendar"></text></view>
+    <view class="ct-label">排课</view>
+  </view>
+  <view class="ct-item {{current === 'students' ? 'ct-on' : ''}}" data-key="students" bindtap="onTap">
+    <view class="ct-icon"><text class="iconfont icon-group"></text></view>
+    <view class="ct-label">学员</view>
+  </view>
+  <view class="ct-item {{current === 'mine' ? 'ct-on' : ''}}" data-key="mine" bindtap="onTap">
+    <view class="ct-icon"><text class="iconfont icon-account"></text></view>
+    <view class="ct-label">我的</view>
+  </view>
+</view>

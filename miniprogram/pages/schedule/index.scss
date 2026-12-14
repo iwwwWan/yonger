@@ -1,0 +1,129 @@
+.schedule {
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24rpx + var(--status-top, 44rpx)) 28rpx 12rpx;
+  background: rgba(244, 247, 251, 0.95);
+  box-shadow: 0 1rpx 0 rgba(15, 23, 42, 0.04);
+  backdrop-filter: blur(20rpx);
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  margin: 20rpx 28rpx 0;
+  padding: 6rpx;
+  background: #e8eef5;
+  border-radius: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  transition: all 0.2s ease;
+}
+
+.tab-active {
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(15, 23, 42, 0.06);
+}
+
+.body {
+  padding: 24rpx 28rpx;
+}
+
+.loading-text {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.empty-action {
+  margin-top: 28rpx;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.booking-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28rpx;
+  box-shadow: var(--shadow);
+}
+
+.booking-card:active {
+  opacity: 0.92;
+}
+
+.booking-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.booking-date {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.booking-day {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.booking-week {
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+.booking-main {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding-top: 20rpx;
+}
+
+.booking-avatar {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  flex: none;
+}
+
+.booking-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 4rpx;
+}

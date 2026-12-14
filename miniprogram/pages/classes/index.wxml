@@ -1,0 +1,41 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="长训班级" /></view>
+  </view>
+
+  <view class="admin-body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-tags"></text></view>
+      <view class="muted">近期还没有开放的长训班，请联系场馆</view>
+    </view>
+
+    <view wx:else class="admin-list">
+      <view class="class-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goEnroll">
+        <view class="class-top">
+          <view class="grow">
+            <view class="h3">{{item.name}}</view>
+            <view class="class-sub">{{item.courseTypeName}} · 教练 {{item.coachName}}</view>
+          </view>
+          <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="class-info">
+          <view class="info-row">
+            <text class="info-icon"><text class="iconfont icon-clock"></text></text>
+            <text>{{item.schedulesText}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-icon"><text class="iconfont icon-calendar"></text></text>
+            <text>{{item.dateText}}</text>
+          </view>
+        </view>
+        <view class="class-foot">
+          <view class="muted">已报 {{item.enrolled || 0}} / {{item.capacity}} 人</view>
+          <view class="class-cta">报名 <text class="iconfont icon-arrow-right"></text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

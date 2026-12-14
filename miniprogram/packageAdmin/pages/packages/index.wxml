@@ -1,0 +1,82 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="课包管理" /></view>
+    <view class="admin-nav-action" bindtap="openCreate">+ 新增</view>
+  </view>
+
+  <view class="admin-body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-coupon"></text></view>
+      <view class="muted">还没有课包，点右上角新增</view>
+    </view>
+
+    <view wx:else class="admin-list">
+      <view class="admin-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="openEdit">
+        <view class="row-between">
+          <view class="row" style="gap: 12rpx">
+            <text class="h3">{{item.name}}</text>
+            <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+          </view>
+          <text class="price"><text class="price-symbol">¥</text>{{item.priceText}}</text>
+        </view>
+        <view class="muted package-meta">
+          {{item.courseTypeName}} · {{item.lessons}} 节 · 有效期 {{item.validDays}} 天 · 单节 ¥{{item.unitText}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <bottom-sheet show="{{showSheet}}" title="{{form.id ? '编辑课包' : '新增课包'}}" bind:close="closeSheet">
+    <view class="form-item">
+      <view class="form-label">课包名称<text class="form-required">*</text></view>
+      <input class="form-input" placeholder="如 私教 10 次卡" value="{{form.name}}" data-field="name" bindinput="onFieldInput" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">课程类型<text class="form-required">*</text></view>
+      <picker mode="selector" range="{{courseTypeNames}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="form-picker {{form.courseTypeId ? '' : 'form-picker-empty'}}">
+          <text>{{form.courseTypeName || '请选择课程类型'}}</text>
+          <text class="iconfont icon-arrow-right form-arrow"></text>
+        </view>
+      </picker>
+      <view wx:if="{{courseTypes.length === 0}}" class="type-empty">
+        <view class="muted">还没有课程类型，请先初始化默认课程类型</view>
+        <button class="btn btn-ghost btn-sm" loading="{{ensuring}}" bindtap="onEnsureTypes">初始化课程类型</button>
+      </view>
+    </view>
+    <view class="form-row">
+      <view class="form-item">
+        <view class="form-label">课时数<text class="form-required">*</text></view>
+        <input class="form-input" type="number" placeholder="如 10" value="{{form.lessons}}" data-field="lessons" bindinput="onFieldInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">价格（元）<text class="form-required">*</text></view>
+        <input class="form-input" type="digit" placeholder="如 3000" value="{{form.priceYuan}}" data-field="priceYuan" bindinput="onFieldInput" />
+      </view>
+    </view>
+    <view class="form-row">
+      <view class="form-item">
+        <view class="form-label">有效期（天）</view>
+        <input class="form-input" type="number" placeholder="365" value="{{form.validDays}}" data-field="validDays" bindinput="onFieldInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">排序</view>
+        <input class="form-input" type="number" placeholder="100" value="{{form.sort}}" data-field="sort" bindinput="onFieldInput" />
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label">状态</view>
+      <view class="chips">
+        <view class="chip {{form.status === 'active' ? 'chip-on' : ''}}" data-status="active" bindtap="onStatusTap">在售</view>
+        <view class="chip {{form.status === 'inactive' ? 'chip-on' : ''}}" data-status="inactive" bindtap="onStatusTap">下架</view>
+      </view>
+    </view>
+    <view class="form-actions">
+      <button class="btn btn-plain" bindtap="closeSheet">取消</button>
+      <button class="btn btn-primary" loading="{{saving}}" bindtap="onSave">保存</button>
+    </view>
+  </bottom-sheet>
+</view>

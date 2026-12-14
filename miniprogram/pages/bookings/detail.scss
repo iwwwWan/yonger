@@ -1,0 +1,117 @@
+.detail-page {
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+.loading-text {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.status-card {
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(145deg, #075985, #0ea5e9);
+  color: #fff;
+  box-shadow: 0 16rpx 36rpx rgba(2, 132, 199, 0.26);
+}
+
+.status-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-type {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.status-date {
+  margin-top: 26rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.status-time {
+  margin-top: 6rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-coach {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.info-label {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: var(--text-3);
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: var(--text);
+}
+
+.empty-card {
+  text-align: center;
+  padding: 48rpx;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.review-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 26rpx;
+  box-shadow: var(--shadow);
+}
+
+.review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.review-coach {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--brand-strong);
+}
+
+.review-content {
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: var(--text-2);
+}
+
+.review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}
+
+.cancel-wrap {
+  margin-top: 40rpx;
+}
+
+.cancel-btn {
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.cancel-tip {
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: var(--text-3);
+}

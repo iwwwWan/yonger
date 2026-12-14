@@ -1,0 +1,5 @@
+<view class="scroll-brand {{scrolled ? 'scroll-brand-show' : ''}}">
+  <view class="scroll-brand-inner">
+    <text class="scroll-brand-name">{{appName}}</text>
+  </view>
+</view>

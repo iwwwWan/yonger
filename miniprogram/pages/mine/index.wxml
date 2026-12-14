@@ -1,0 +1,163 @@
+<view class="page mine" style="--status-top: {{statusHeight}}px">
+  <view class="mine-top">
+    <view class="header">
+      <view class="mine-scroll-brand {{navScrolled ? 'mine-scroll-brand-show' : ''}}">蓝鳍游泳馆</view>
+      <view class="profile" bindtap="onEditNickname">
+        <image wx:if="{{user.avatarUrl}}" class="profile-avatar" src="{{user.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="profile-avatar profile-avatar-empty"><text class="iconfont icon-account"></text></view>
+        <view class="grow">
+          <view class="profile-name">{{user.nickName || '点击设置昵称'}}</view>
+          <view class="profile-role">{{roleLabel}}</view>
+        </view>
+        <text class="profile-edit">编辑</text>
+      </view>
+    </view>
+
+    <view class="summary">
+      <view class="summary-item">
+        <text class="summary-num">{{students.length}}</text>
+        <text class="summary-label">学员</text>
+      </view>
+      <view class="summary-line"></view>
+      <view class="summary-item">
+        <text class="summary-num">{{totalRemain}}</text>
+        <text class="summary-label">剩余课时</text>
+      </view>
+      <view class="summary-line"></view>
+      <view class="summary-item">
+        <text class="summary-num">{{packages.length}}</text>
+        <text class="summary-label">课包</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view
+    class="mine-scroll"
+    scroll-y
+    enable-back-to-top
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresherRefresh"
+    bindscroll="onMineScroll"
+  >
+    <view class="mine-body">
+      <view wx:if="{{needLogin}}" class="card login-card">
+        <view class="h3">登录后管理你的课程</view>
+        <button class="btn btn-primary btn-block login-action" bindtap="goLoginPage">去登录</button>
+      </view>
+
+      <block wx:else>
+        <view class="section">
+          <view class="section-head">
+            <view class="section-title">我的学员</view>
+            <view class="section-more" bindtap="onAddStudent">+ 添加</view>
+          </view>
+          <view wx:if="{{students.length === 0}}" class="card empty-card" bindtap="onAddStudent">
+            <view class="muted">还没有学员档案，点击添加学员</view>
+          </view>
+          <view wx:else class="student-row">
+            <view class="student-chip" wx:for="{{students}}" wx:key="_id">
+              <view class="student-avatar">{{item.initial}}</view>
+              <view class="student-info">
+                <view class="student-name">{{item.name}}</view>
+                <view class="student-level">{{item.level || '待评估'}}</view>
+              </view>
+            </view>
+            <view class="student-chip student-add" bindtap="onAddStudent">
+              <view class="student-avatar student-avatar-add">+</view>
+              <view class="student-info">
+                <view class="student-name">添加</view>
+                <view class="student-level">新学员</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="section">
+          <view class="section-head">
+            <view class="section-title">我的课包</view>
+          </view>
+          <view wx:if="{{packages.length === 0}}" class="card empty-card">
+            <view class="muted">暂未绑定课包，可联系前台办理</view>
+          </view>
+          <view wx:else class="package-list">
+            <view class="package-item card" wx:for="{{packages}}" wx:key="_id" data-name="{{item.packageName}}" bindtap="onPackageTap">
+              <view class="row-between">
+                <view class="h3">{{item.packageName}}</view>
+                <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+              </view>
+              <view class="muted package-student">{{item.studentName}} · {{item.expireText}} 到期</view>
+              <view class="progress">
+                <view class="progress-bar" style="width: {{item.remainPercent}}%"></view>
+              </view>
+              <view class="row-between package-foot">
+                <text class="muted">剩余 {{item.remainLessons}} / {{item.totalLessons}} 节</text>
+                <text class="package-remain">{{item.remainLessons}} 节</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="section">
+          <view class="list">
+            <view class="list-item" bindtap="goSchedule">
+              <text class="menu-icon"><text class="iconfont icon-calendar"></text></text>
+              <view class="grow menu-text">我的课表</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+            <view class="list-item" bindtap="goOrders">
+              <text class="menu-icon"><text class="iconfont icon-order"></text></text>
+              <view class="grow menu-text">我的订单</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+            <view class="list-item" bindtap="goReviews">
+              <text class="menu-icon"><text class="iconfont icon-edit"></text></text>
+              <view class="grow menu-text">课评记录</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+            <view class="list-item" bindtap="goPackageHistory">
+              <text class="menu-icon"><text class="iconfont icon-order"></text></text>
+              <view class="grow menu-text">续费记录</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{user.role === 'coach' || user.role === 'admin'}}" class="section">
+          <view class="section-head">
+            <view class="section-title">工作台</view>
+          </view>
+          <view class="list">
+            <view class="list-item" bindtap="goCoach">
+              <text class="menu-icon"><text class="iconfont icon-coach"></text></text>
+              <view class="grow menu-text">教练工作台</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+            <view wx:if="{{user.role === 'admin'}}" class="list-item" bindtap="goAdmin">
+              <text class="menu-icon"><text class="iconfont icon-setting"></text></text>
+              <view class="grow menu-text">管理后台</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+          </view>
+        </view>
+
+        <view class="section">
+          <view class="list">
+            <view class="list-item" bindtap="onContact">
+              <text class="menu-icon"><text class="iconfont icon-phone"></text></text>
+              <view class="grow menu-text">联系场馆</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+            <view wx:if="{{user.role === 'customer'}}" class="list-item" bindtap="onCoachApply">
+              <text class="menu-icon"><text class="iconfont icon-lock-open"></text></text>
+              <view class="grow menu-text">申请成为教练</view>
+              <text class="iconfont icon-arrow-right list-arrow"></text>
+            </view>
+          </view>
+        </view>
+
+        <view class="footer-note">蓝鳍游泳馆 · 让每一次下水都有进步</view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,69 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="课程详情" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="admin-body muted loading-text">正在加载…</view>
+
+  <view wx:elif="{{booking}}" class="admin-body">
+    <view class="status-card">
+      <view class="row-between">
+        <text class="tag {{statusClass}}">{{statusLabel}}</text>
+        <text class="type-text">{{typeLabel}}</text>
+      </view>
+      <view class="status-date">{{dateText}} {{weekday}}</view>
+      <view class="status-time">{{booking.start}} - {{booking.end}}</view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">上课学员</view>
+      </view>
+      <view class="card student-card">
+        <view class="row" style="gap: 18rpx">
+          <view class="student-avatar">{{studentInitial}}</view>
+          <view class="grow">
+            <view class="h3">{{booking.studentName}}</view>
+            <view class="muted">教练 {{booking.coachName}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">课程操作</view>
+      </view>
+      <view class="action-list">
+        <button wx:if="{{canConfirm}}" class="btn btn-ghost btn-block" loading="{{acting}}" bindtap="onConfirm">
+          确认预约
+        </button>
+        <button wx:if="{{canReview}}" class="btn {{review ? 'btn-plain' : 'btn-primary'}} btn-block" bindtap="goReview">
+          {{review ? '修改课评' : '写本节课评（核销前必填）'}}
+        </button>
+        <button wx:if="{{canComplete}}" class="btn btn-primary btn-block" disabled="{{!review}}" loading="{{acting}}" bindtap="onComplete">
+          {{review ? '核销并扣 1 节课时' : '写课评后才能核销'}}
+        </button>
+        <view wx:if="{{canComplete && !review}}" class="review-hint">请先填写并保存本节课评，返回后即可核销扣课。</view>
+        <button wx:if="{{canCancel}}" class="btn btn-plain btn-block cancel-btn" loading="{{acting}}" bindtap="onCancelBooking">
+          取消预约
+        </button>
+        <view wx:if="{{!canConfirm && !canComplete && !canReview && !canCancel}}" class="muted empty-tip">该课程已结束，无需操作</view>
+      </view>
+    </view>
+
+    <view wx:if="{{review}}" class="section">
+      <view class="section-head">
+        <view class="section-title">本节课评</view>
+      </view>
+      <view class="card review-card">
+        <view class="review-stars">
+          <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{item <= review.rating ? 'star-on' : ''}}"><text class="iconfont icon-star-fill"></text></text>
+        </view>
+        <view class="review-content">{{review.content}}</view>
+        <view wx:if="{{reviewTagsText}}" class="review-tags">{{reviewTagsText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,96 @@
+<view class="page coach-apply" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="申请成为教练" /></view>
+  </view>
+
+  <view class="admin-body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{needLogin}}" class="card empty-card">
+      <view class="empty-icon"><text class="iconfont icon-lock"></text></view>
+      <view class="muted">登录后才能提交教练申请</view>
+      <button class="btn btn-primary btn-sm login-action" bindtap="goLogin">去登录</button>
+    </view>
+
+    <block wx:else>
+      <view wx:if="{{blacklist}}" class="status-card status-danger">
+        <view class="status-title">暂不可申请</view>
+        <view class="status-text">
+          您已被列入教练黑名单，解除前无法提交或更新申请。
+        </view>
+        <view class="status-meta">
+          限制至：{{blacklist.untilText}}
+          <text wx:if="{{blacklist.reason}}"> · 原因：{{blacklist.reason}}</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{isCoach && profile}}" class="status-card status-ok">
+        <view class="status-title">已认证教练</view>
+        <view class="status-text">{{profile.name}} · {{profile.years || 0}} 年教龄</view>
+        <view class="status-meta">
+          <text wx:if="{{profile.phone}}">{{profile.phone}} · </text>
+          {{profileTagsText || '暂未设置擅长标签'}}
+        </view>
+        <button wx:if="{{user.role === 'admin'}}" class="btn btn-primary btn-sm status-action" bindtap="goAdmin">进入管理后台</button>
+        <button wx:else class="btn btn-primary btn-sm status-action" bindtap="goCoach">进入教练工作台</button>
+      </view>
+
+      <view wx:elif="{{user.role === 'admin'}}" class="status-card status-ok">
+        <view class="status-title">管理员账号</view>
+        <view class="status-text">管理员拥有场馆全部权限，无需提交教练申请。</view>
+        <button class="btn btn-primary btn-sm status-action" bindtap="goAdmin">进入管理后台</button>
+      </view>
+
+      <view wx:elif="{{application && application.status === 'pending'}}" class="status-card status-warn">
+        <view class="status-title">申请审批中</view>
+        <view class="status-text">资料已提交，管理员审批通过后会开通教练工作台。</view>
+        <view class="status-meta">提交时间：{{application.updatedAtText || application.createdAtText || '—'}}</view>
+      </view>
+
+      <view wx:elif="{{application && application.status === 'rejected'}}" class="status-card status-danger">
+        <view class="status-title">申请未通过</view>
+        <view class="status-text">{{application.rejectReason || '管理员未通过本次申请'}}</view>
+        <view class="status-meta">可修改资料后重新提交</view>
+      </view>
+
+      <view wx:elif="{{application && application.status === 'approved'}}" class="status-card status-warn">
+        <view class="status-title">认证已失效</view>
+        <view class="status-text">当前账号不是教练身份，请重新提交申请。</view>
+      </view>
+
+      <view wx:if="{{showForm}}" class="card form-card">
+        <view class="form-title">{{application && application.status === 'pending' ? '修改申请资料' : '填写申请资料'}}</view>
+        <view class="form-tip">请填写真实信息，管理员会根据资料进行审批。</view>
+
+        <view class="form-item">
+          <view class="form-label">教练姓名<text class="form-required">*</text></view>
+          <input class="form-input" placeholder="请输入真实姓名" value="{{form.name}}" data-field="name" bindinput="onFieldInput" />
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <view class="form-label">手机号</view>
+            <input class="form-input" type="number" maxlength="20" placeholder="便于场馆联系" value="{{form.phone}}" data-field="phone" bindinput="onFieldInput" />
+          </view>
+          <view class="form-item">
+            <view class="form-label">从业年限</view>
+            <input class="form-input" type="number" placeholder="如 3" value="{{form.years}}" data-field="years" bindinput="onFieldInput" />
+          </view>
+        </view>
+        <view class="form-item">
+          <view class="form-label">擅长标签</view>
+          <input class="form-input" placeholder="如 自由泳、儿童启蒙（逗号分隔）" value="{{form.tagsText}}" data-field="tagsText" bindinput="onFieldInput" />
+        </view>
+        <view class="form-item">
+          <view class="form-label">个人简介</view>
+          <textarea class="form-textarea" maxlength="300" placeholder="教学风格、资质证书、擅长人群等" value="{{form.intro}}" data-field="intro" bindinput="onFieldInput"></textarea>
+        </view>
+
+        <button class="btn btn-primary btn-block submit-btn" loading="{{submitting}}" bindtap="onSubmit">
+          {{application && application.status === 'pending' ? '更新并重新提交' : '提交申请'}}
+        </button>
+        <view class="form-note">提交后由管理员审批；教练端不能自行添加学员，学员由场馆分配。</view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,58 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="{{studentName}} · 课评" /></view>
+  </view>
+
+  <view class="admin-body">
+    <view class="who-card">
+      <view class="who-avatar">{{studentInitial}}</view>
+      <view class="grow">
+        <view class="h3">{{studentName}}</view>
+        <view class="muted">{{dateText}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title rate-title">本节课表现</view>
+      <view class="stars">
+        <text
+          wx:for="{{stars}}"
+          wx:key="*this"
+          class="star {{item <= rating ? 'star-on' : ''}}"
+          data-value="{{item}}"
+          bindtap="onStarTap"
+        ><text class="iconfont icon-star-fill"></text></text>
+        <text class="rate-text">{{rating}} 分</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title rate-title">亮点与建议</view>
+      <view class="tags">
+        <view
+          wx:for="{{tags}}"
+          wx:key="label"
+          class="tag-chip {{item.on ? 'tag-chip-on' : ''}}"
+          data-label="{{item.label}}"
+          bindtap="onTagTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title rate-title">课评内容</view>
+      <textarea
+        class="form-textarea review-input"
+        maxlength="500"
+        placeholder="记录本节课的动作、换气、体能表现和下次重点…"
+        value="{{content}}"
+        bindinput="onContentInput"
+      ></textarea>
+      <view class="counter">{{content.length}} / 500</view>
+    </view>
+
+    <button class="btn btn-primary btn-block save-btn" loading="{{saving}}" bindtap="onSave">保存课评</button>
+    <view class="save-tip">课评保存后，家长可在课程详情里看到</view>
+  </view>
+</view>

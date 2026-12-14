@@ -1,0 +1,33 @@
+.loading-text {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.price {
+  color: var(--brand-strong);
+  font-size: 34rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.package-meta {
+  margin-top: 10rpx;
+}
+
+.type-empty {
+  margin-top: 14rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  background: #fff7ed;
+  border: 1rpx solid #fed7aa;
+}
+
+.type-empty .btn {
+  margin-top: 12rpx;
+  width: 220rpx;
+}

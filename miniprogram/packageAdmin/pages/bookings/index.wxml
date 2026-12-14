@@ -1,0 +1,62 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="约课核销" /></view>
+    <view class="admin-nav-action">{{total}} 条</view>
+  </view>
+
+  <view class="admin-body">
+    <view class="filters">
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="filter-pill"><text class="iconfont icon-calendar"></text> {{date}}</view>
+      </picker>
+      <picker mode="selector" range="{{coachNames}}" value="{{coachIndex}}" bindchange="onCoachChange">
+        <view class="filter-pill">{{coachNames[coachIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="status-tabs">
+      <view
+        wx:for="{{statusTabs}}"
+        wx:key="key"
+        class="status-tab {{status === item.key ? 'status-tab-on' : ''}}"
+        data-status="{{item.key}}"
+        bindtap="onStatusTap"
+      >{{item.label}}</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-calendar"></text></view>
+      <view class="muted">当天没有符合条件的约课</view>
+    </view>
+
+    <view wx:else class="admin-list">
+      <view class="admin-card" wx:for="{{list}}" wx:key="_id">
+        <view class="row" style="gap: 16rpx">
+          <view class="time-box">
+            <view class="time-start">{{item.start}}</view>
+            <view class="muted">{{item.end}}</view>
+          </view>
+          <view class="grow">
+            <view class="row" style="gap: 10rpx">
+              <text class="h3">{{item.studentName}}</text>
+              <text class="tag tag-gray">{{item.typeLabel}}</text>
+            </view>
+            <view class="muted booking-meta">{{item.coachName}} · {{item.dateText}} {{item.weekday}}</view>
+          </view>
+          <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+        </view>
+        <view wx:if="{{item.canOperate}}" class="card-actions">
+          <button class="btn btn-plain btn-sm" data-id="{{item._id}}" loading="{{actingId === item._id}}" bindtap="onCancel">
+            取消预约
+          </button>
+          <button class="btn btn-primary btn-sm" data-id="{{item._id}}" loading="{{actingId === item._id}}" bindtap="onComplete">
+            核销扣课
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

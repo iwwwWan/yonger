@@ -1,0 +1,143 @@
+<view class="page home" style="--status-top: {{statusHeight}}px">
+  <scroll-brand />
+  <view class="hero">
+    <view class="hero-row">
+      <view class="grow">
+        <view class="hero-greeting">{{greeting}}，{{nickName}}</view>
+        <view class="hero-title">今天也要元气满满地游泳</view>
+        <view class="hero-stats">
+          <view class="stat">
+            <text class="stat-num">{{lessonSummary.remainLessons}}</text>
+            <text class="stat-label">剩余课时</text>
+          </view>
+          <view class="stat-line"></view>
+          <view class="stat">
+            <text class="stat-num">{{lessonSummary.activePackages}}</text>
+            <text class="stat-label">有效课包</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="hero-bubble bubble-1"></view>
+    <view class="hero-bubble bubble-2"></view>
+  </view>
+
+  <view class="content">
+    <view wx:if="{{needLogin}}" class="card login-card">
+      <view class="h3">登录后查看你的课表</view>
+      <view class="muted login-tip">绑定学员后，剩余课时、约课和课评都会同步到这里</view>
+      <button class="btn btn-primary btn-block login-action" bindtap="goLoginPage">去登录</button>
+    </view>
+
+    <block wx:else>
+      <view wx:if="{{loading}}" class="card loading-card">
+        <view class="muted">正在加载…</view>
+      </view>
+
+      <swiper wx:elif="{{banners.length > 0}}" class="banner" indicator-dots autoplay circular interval="4500" indicator-active-color="#ffffff">
+        <swiper-item wx:for="{{banners}}" wx:key="_id">
+          <image class="banner-img" src="{{item.image}}" mode="aspectFill" />
+          <view class="banner-mask"></view>
+          <view class="banner-title">{{item.title}}</view>
+        </swiper-item>
+      </swiper>
+
+      <view wx:else class="brand-card">
+        <view class="brand-card-tag">BLUE FIN SWIM</view>
+        <view class="brand-card-title">专业教学，快乐畅游</view>
+        <view class="brand-card-desc">长训课打基础，私教课提成绩</view>
+        <view class="brand-card-waves">
+          <view class="bw bw-1"></view>
+          <view class="bw bw-2"></view>
+        </view>
+      </view>
+
+      <view class="quick">
+        <view class="quick-item" data-key="book" bindtap="onQuickTap">
+          <view class="quick-icon icon-blue"><text class="iconfont icon-edit"></text></view>
+          <text class="quick-text">约私教</text>
+        </view>
+        <view class="quick-item" data-key="schedule" bindtap="onQuickTap">
+          <view class="quick-icon icon-teal"><text class="iconfont icon-calendar"></text></view>
+          <text class="quick-text">我的课表</text>
+        </view>
+        <view class="quick-item" data-key="packages" bindtap="onQuickTap">
+          <view class="quick-icon icon-amber"><text class="iconfont icon-coupon"></text></view>
+          <text class="quick-text">我的课包</text>
+        </view>
+        <view class="quick-item" data-key="coaches" bindtap="onQuickTap">
+          <view class="quick-icon icon-purple"><text class="iconfont icon-coach"></text></view>
+          <text class="quick-text">教练团队</text>
+        </view>
+      </view>
+
+      <view wx:if="{{reminders.length > 0}}" class="notice-card" bindtap="goMine">
+        <view class="notice-icon"><text class="iconfont icon-coupon"></text></view>
+        <view class="grow">
+          <view class="notice-title">{{reminders[0].studentName}} 的课时提醒</view>
+          <view class="notice-text">
+            {{reminders[0].packageName}} 剩余 {{reminders[0].remainLessons}} 节
+            <text wx:if="{{reminders[0].daysLeft >= 0}}">，{{reminders[0].daysLeft}} 天后到期</text>
+            <text wx:else>，已过期</text>
+          </view>
+        </view>
+        <text class="notice-action">查看</text>
+      </view>
+
+      <view wx:if="{{upcoming.length > 0}}" class="section">
+        <view class="section-head">
+          <view class="section-title">近期课程</view>
+          <view class="section-more" bindtap="goSchedule">全部课表</view>
+        </view>
+        <view class="list">
+          <view class="list-item booking-item" wx:for="{{upcoming}}" wx:key="_id" data-id="{{item._id}}" bindtap="onBookingTap">
+            <view class="date-box">
+              <view class="date-day">{{item.dateCn}}</view>
+              <view class="muted">{{item.weekday}} {{item.start}}</view>
+            </view>
+            <view class="grow">
+              <view class="h3">{{item.studentName}} · {{item.type === 'private' ? '私教课' : '长训课'}}</view>
+              <view class="muted">教练 {{item.coachName}}</view>
+            </view>
+            <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{campaigns.length > 0}}" class="section">
+        <view class="section-head">
+          <view class="section-title">场馆公告</view>
+        </view>
+        <view class="list">
+          <view class="list-item campaign-item" wx:for="{{campaigns}}" wx:key="_id" data-id="{{item._id}}" bindtap="onCampaignTap">
+            <view class="campaign-dot"></view>
+            <view class="grow">
+              <view class="sub campaign-title">{{item.title}}</view>
+              <view class="muted ellipsis">{{item.summary}}</view>
+            </view>
+            <text class="iconfont icon-arrow-right list-arrow"></text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <view class="section-title">课程体系</view>
+          <view class="section-more" bindtap="goCourses">查看课包</view>
+        </view>
+        <view class="course-row">
+          <view class="course-card course-long" bindtap="goCourses">
+            <view class="course-emoji"><text class="iconfont icon-tags"></text></view>
+            <view class="course-name">长训课</view>
+            <view class="course-desc">固定班级 · 系统训练</view>
+          </view>
+          <view class="course-card course-private" bindtap="goCourses">
+            <view class="course-emoji"><text class="iconfont icon-star"></text></view>
+            <view class="course-name">私教课</view>
+            <view class="course-desc">一对一 · 定制进度</view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

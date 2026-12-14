@@ -1,0 +1,60 @@
+.loading-text {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.review-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 26rpx;
+  box-shadow: var(--shadow);
+}
+
+.review-card:active {
+  opacity: 0.92;
+}
+
+.review-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+
+.review-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.stars {
+  display: flex;
+  gap: 2rpx;
+  flex: none;
+}
+
+.star {
+  font-size: 24rpx;
+  color: #e2e8f0;
+}
+
+.star-on {
+  color: #f59e0b;
+}
+
+.review-content {
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: var(--text-2);
+}
+
+.review-tags {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: var(--brand-strong);
+}

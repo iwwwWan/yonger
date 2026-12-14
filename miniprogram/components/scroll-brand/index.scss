@@ -1,0 +1,36 @@
+.scroll-brand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  padding-top: var(--status-top, 44rpx);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.08);
+  transform: translateY(-100%);
+  transition: transform 0.22s ease;
+  pointer-events: none;
+}
+
+.scroll-brand-show {
+  transform: translateY(0);
+}
+
+.scroll-brand-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 calc(220rpx + env(safe-area-inset-right)) 0 28rpx;
+}
+
+.scroll-brand-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

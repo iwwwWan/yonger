@@ -1,0 +1,166 @@
+.workbench {
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16rpx + var(--status-top, 44rpx)) calc(220rpx + env(safe-area-inset-right)) 16rpx 32rpx;
+  background: rgba(244, 247, 251, 0.95);
+  box-shadow: 0 1rpx 0 rgba(15, 23, 42, 0.04);
+  backdrop-filter: blur(20rpx);
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.nav-action {
+  font-size: 24rpx;
+  color: var(--brand-strong);
+  padding: 8rpx 0 8rpx 20rpx;
+}
+
+.auth-card {
+  margin: 24rpx 28rpx;
+}
+
+.auth-tip {
+  margin-top: 10rpx;
+}
+
+.hero {
+  margin: 16rpx 28rpx 0;
+  padding: 32rpx;
+  border-radius: var(--radius);
+  background: linear-gradient(140deg, #075985 0%, #0284c7 60%, #0ea5e9 100%);
+  color: #fff;
+  box-shadow: 0 16rpx 36rpx rgba(2, 132, 199, 0.24);
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.hero-hello {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.hero-date {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-badge {
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 22rpx;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 24rpx;
+  flex-wrap: wrap;
+}
+
+.stats {
+  display: flex;
+  gap: 16rpx;
+  margin: 24rpx 28rpx 0;
+}
+
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 22rpx;
+  padding: 24rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--brand-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.redeem-card {
+  margin: 24rpx 28rpx 0;
+}
+
+.redeem-tip {
+  margin-top: 10rpx;
+}
+
+.redeem-btn {
+  margin-top: 24rpx;
+}
+
+.empty-card {
+  text-align: center;
+  padding: 48rpx;
+}
+
+.class-item {
+  gap: 20rpx;
+}
+
+.time-box {
+  width: 120rpx;
+  flex: none;
+}
+
+.time-start {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--brand-strong);
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action {
+  flex: 1;
+  background: #fff;
+  border-radius: 22rpx;
+  padding: 28rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.action:active {
+  opacity: 0.8;
+}
+
+.action-icon {
+  font-size: 40rpx;
+}
+
+.action-text {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: var(--text-2);
+}

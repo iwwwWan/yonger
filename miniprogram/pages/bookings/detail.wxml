@@ -1,0 +1,80 @@
+<view class="page detail-page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="课程详情" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="admin-body muted loading-text">正在加载…</view>
+
+  <view wx:elif="{{booking}}" class="admin-body">
+    <view class="status-card">
+      <view class="status-top">
+        <text class="tag {{statusClass}}">{{statusLabel}}</text>
+        <text class="status-type">{{typeLabel}}</text>
+      </view>
+      <view class="status-date">{{dateText}}</view>
+      <view class="status-time">{{booking.start}} - {{booking.end}}</view>
+      <view class="status-coach">教练 {{booking.coachName}}</view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">上课信息</view>
+      </view>
+      <view class="list">
+        <view class="list-item">
+          <text class="info-label">学员</text>
+          <view class="grow"></view>
+          <text class="info-value">{{booking.studentName}}</text>
+        </view>
+        <view class="list-item">
+          <text class="info-label">课程类型</text>
+          <view class="grow"></view>
+          <text class="info-value">{{typeLabel}}</text>
+        </view>
+        <view class="list-item">
+          <text class="info-label">上课时间</text>
+          <view class="grow"></view>
+          <text class="info-value">{{dateText}} {{booking.start}}-{{booking.end}}</text>
+        </view>
+        <view class="list-item">
+          <text class="info-label">教练</text>
+          <view class="grow"></view>
+          <text class="info-value">{{booking.coachName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">教练课评</view>
+      </view>
+      <view wx:if="{{reviews.length === 0}}" class="card empty-card">
+        <view class="muted">课程结束后教练会在这里留下课评</view>
+      </view>
+      <view wx:else class="review-list">
+        <view class="review-card" wx:for="{{reviews}}" wx:key="_id">
+          <view class="review-head">
+            <text class="review-coach">{{booking.coachName}} 教练</text>
+            <text class="muted">{{item.dateText}}</text>
+          </view>
+          <view class="review-content">{{item.content}}</view>
+          <view wx:if="{{item.tags.length > 0}}" class="review-tags">
+            <text class="tag tag-brand" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{canCancel}}" class="cancel-wrap">
+      <button class="btn btn-plain btn-block cancel-btn" loading="{{cancelling}}" bindtap="onCancel">
+        取消本次预约
+      </button>
+      <view class="cancel-tip">开课前 24 小时可免费取消，临近开课请联系场馆</view>
+    </view>
+
+    <view wx:else class="cancel-wrap">
+      <button class="btn btn-ghost btn-block" bindtap="goSchedule">返回课表</button>
+    </view>
+  </view>
+</view>

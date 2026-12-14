@@ -1,0 +1,83 @@
+<view class="page booking-page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="长训报名" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="admin-body muted loading-text">正在加载…</view>
+
+  <view wx:elif="{{item}}" class="admin-body booking-body">
+    <view class="class-hero">
+      <view class="hero-title">{{item.name}}</view>
+      <view class="hero-sub">{{item.courseTypeName}} · 教练 {{item.coachName}}</view>
+      <view class="hero-row">
+        <view class="hero-item">
+          <text class="hero-icon"><text class="iconfont icon-clock"></text></text>
+          <text>{{schedulesText}}</text>
+        </view>
+        <view class="hero-item">
+          <text class="hero-icon"><text class="iconfont icon-calendar"></text></text>
+          <text>{{dateText}}</text>
+        </view>
+        <view class="hero-item">
+          <text class="hero-icon"><text class="iconfont icon-group"></text></text>
+          <text>已报 {{item.enrolled || 0}} / {{item.capacity}} 人</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">上课学员</view>
+        <view class="section-more" bindtap="goMine">+ 添加学员</view>
+      </view>
+      <view wx:if="{{students.length === 0}}" class="card empty-card" bindtap="goMine">
+        <view class="muted">还没有学员，先去「我的」添加一位学员</view>
+      </view>
+      <view wx:else class="student-chips">
+        <view
+          class="student-choice {{selectedStudentId === item._id ? 'student-choice-on' : ''}}"
+          wx:for="{{students}}"
+          wx:key="_id"
+          data-id="{{item._id}}"
+          bindtap="onStudentTap"
+        >
+          <view class="choice-avatar">{{item.initial}}</view>
+          <view class="choice-info">
+            <view class="choice-name">{{item.name}}</view>
+            <view class="choice-lesson {{item.longRemain > 0 ? '' : 'choice-lesson-empty'}}">
+              长训 {{item.longRemain}} 节
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">报名说明</view>
+      </view>
+      <view class="tip-card">
+        <view class="tip-item">· 报名成功后按班级固定时段上课</view>
+        <view class="tip-item">· 系统会生成未来 4 周课次，可在课表查看</view>
+        <view class="tip-item">· 每节课由教练核销 1 节课时</view>
+        <view class="tip-item">· 如需调班或请假，请联系场馆</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="admin-body empty">
+    <view class="empty-icon"><text class="iconfont icon-tags"></text></view>
+    <view class="muted">班级不存在或已停用</view>
+  </view>
+
+  <view wx:if="{{item}}" class="submit-bar">
+    <view class="grow">
+      <view class="submit-label">{{schedulesText}}</view>
+      <view class="muted">选择学员后提交报名</view>
+    </view>
+    <button class="btn btn-primary submit-btn" disabled="{{!canSubmit}}" loading="{{submitting}}" bindtap="onSubmit">
+      确认报名
+    </button>
+  </view>
+</view>

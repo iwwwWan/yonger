@@ -1,0 +1,31 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="课评记录" /></view>
+  </view>
+
+  <view class="admin-body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-edit"></text></view>
+      <view class="muted">还没有课评，课程结束后教练会留下点评</view>
+    </view>
+
+    <view wx:else class="review-list">
+      <view class="review-card" wx:for="{{list}}" wx:for-item="review" wx:key="_id" data-id="{{review.bookingId}}" bindtap="goBooking">
+        <view class="review-head">
+          <view class="grow">
+            <view class="review-name">{{review.studentName}}</view>
+            <view class="muted">{{review.coachName}} 教练 · {{review.dateText}}</view>
+          </view>
+          <view class="stars">
+            <text wx:for="{{review.stars}}" wx:for-item="star" wx:key="*this" class="star {{star <= review.rating ? 'star-on' : ''}}"><text class="iconfont icon-star-fill"></text></text>
+          </view>
+        </view>
+        <view class="review-content">{{review.content}}</view>
+        <view wx:if="{{review.tagsText}}" class="review-tags">{{review.tagsText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,189 @@
+.courses {
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+.hero {
+  padding: calc(40rpx + var(--status-top, 44rpx)) 32rpx 96rpx;
+  background: linear-gradient(150deg, #0ea5e9 0%, #38bdf8 100%);
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.body {
+  margin-top: -64rpx;
+  padding: 0 28rpx;
+}
+
+.loading-text {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 80rpx;
+  text-align: center;
+}
+
+.type-tabs {
+  display: flex;
+  gap: 20rpx;
+}
+
+.type-tab {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  border: 2rpx solid transparent;
+}
+
+.type-tab-active {
+  background: #fff;
+  border-color: var(--brand);
+}
+
+.type-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.type-tab-active .type-name {
+  color: var(--brand-strong);
+}
+
+.type-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.package-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.package-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28rpx;
+  box-shadow: var(--shadow);
+}
+
+.package-top {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.package-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  color: var(--brand-strong);
+  flex: none;
+  margin-left: 20rpx;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.price-num {
+  font-size: 48rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.package-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 22rpx;
+}
+
+.package-lessons {
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.coach-entry {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+}
+
+.tips {
+  margin-top: 32rpx;
+  padding: 28rpx;
+  border-radius: var(--radius);
+  background: #eef6fd;
+}
+
+.tips-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--brand-deep);
+  margin-bottom: 12rpx;
+}
+
+.tips-item {
+  font-size: 23rpx;
+  line-height: 1.8;
+  color: #3b6e91;
+}
+
+.entry-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.entry-card {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.entry-class {
+  border-left: 6rpx solid #14b8a6;
+}
+
+.entry-coach {
+  border-left: 6rpx solid #0ea5e9;
+}
+
+.entry-icon {
+  font-size: 34rpx;
+}
+
+.entry-text {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.entry-sub {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-3);
+}

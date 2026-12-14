@@ -1,0 +1,96 @@
+<view class="page workbench" style="--status-top: {{statusHeight}}px">
+  <view class="nav">
+    <view class="nav-title"><nav-title text="教练工作台" size="{{34}}" /></view>
+    <view class="nav-action" bindtap="goCustomer">顾客端</view>
+  </view>
+
+  <view wx:if="{{needAuth}}" class="card auth-card">
+    <view class="h3">请先登录</view>
+    <view class="muted auth-tip">登录后即可查看排课与学员</view>
+  </view>
+
+  <block wx:else>
+    <view class="hero">
+      <view class="hero-top">
+        <view class="grow">
+          <view class="hero-hello">你好，{{coachName || '教练'}}</view>
+          <view class="hero-date">{{todayText}}</view>
+        </view>
+        <view class="hero-badge">教练端</view>
+      </view>
+      <view wx:if="{{coachTags.length > 0}}" class="hero-tags">
+        <text class="pill" wx:for="{{coachTags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat-card" data-key="bookings" bindtap="onStatTap">
+        <text class="stat-num">{{todayCount}}</text>
+        <text class="stat-label">今日课程</text>
+      </view>
+      <view class="stat-card" data-key="pending" bindtap="onStatTap">
+        <text class="stat-num">{{pendingCount}}</text>
+        <text class="stat-label">待确认</text>
+      </view>
+      <view class="stat-card" data-key="reviews" bindtap="onStatTap">
+        <text class="stat-num">{{reviewCount}}</text>
+        <text class="stat-label">待写课评</text>
+      </view>
+      <view class="stat-card" data-key="students" bindtap="onStatTap">
+        <text class="stat-num">{{students}}</text>
+        <text class="stat-label">名下学员</text>
+      </view>
+    </view>
+
+    <view wx:if="{{needProfile}}" class="card redeem-card">
+      <view class="h3">完善教练资料</view>
+      <view class="muted redeem-tip">填写个人资料并提交申请，管理员审批后即可接收排课与学员</view>
+      <button class="btn btn-primary btn-block redeem-btn" bindtap="goApply">去提交申请</button>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">今日课程</view>
+        <view class="section-more" data-label="完整排课" bindtap="onComingSoon">完整排课</view>
+      </view>
+      <view wx:if="{{todayBookings.length === 0}}" class="card empty-card">
+        <view class="muted">今天暂时没有课程</view>
+      </view>
+      <view wx:else class="list">
+        <view class="list-item class-item" wx:for="{{todayBookings}}" wx:key="_id" data-id="{{item._id}}" bindtap="goBookingDetail">
+          <view class="time-box">
+            <view class="time-start">{{item.start}}</view>
+            <view class="muted">{{item.end}}</view>
+          </view>
+          <view class="grow">
+            <view class="h3">{{item.studentName}}</view>
+            <view class="muted">{{item.typeLabel}} · {{item.statusLabel}}</view>
+          </view>
+          <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">快捷操作</view>
+      </view>
+      <view class="actions">
+        <view class="action" data-key="bookings" bindtap="onStatTap">
+          <view class="action-icon"><text class="iconfont icon-check-circle"></text></view>
+          <view class="action-text">课程核销</view>
+        </view>
+        <view class="action" data-key="reviews" bindtap="onStatTap">
+          <view class="action-icon"><text class="iconfont icon-edit"></text></view>
+          <view class="action-text">写课评</view>
+        </view>
+        <view class="action" data-key="students" bindtap="onStatTap">
+          <view class="action-icon"><text class="iconfont icon-reload"></text></view>
+          <view class="action-text">学员续费</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <coach-tabbar current="workbench" />
+</view>

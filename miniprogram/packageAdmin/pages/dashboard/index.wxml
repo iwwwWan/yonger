@@ -1,0 +1,119 @@
+<view class="page dashboard" style="--status-top: {{statusHeight}}px">
+  <view class="nav">
+    <view class="nav-title"><nav-title text="管理后台" size="{{34}}" /></view>
+    <view class="nav-action" bindtap="goCustomer">顾客端</view>
+  </view>
+
+  <view wx:if="{{needAuth}}" class="card auth-card">
+    <view class="h3">请先登录</view>
+    <view class="muted auth-tip">使用管理员账号登录后可管理场馆</view>
+  </view>
+
+  <view wx:elif="{{user.role !== 'admin'}}" class="card auth-card">
+    <view class="h3">当前账号不是管理员</view>
+    <view class="muted auth-tip">请让已有管理员在管理端授予权限，或使用管理员微信登录。</view>
+  </view>
+
+  <block wx:else>
+    <view class="hero">
+      <view class="hero-brand">{{brand.name}}</view>
+      <view class="hero-sub">今日场馆概览</view>
+      <view class="hero-row">
+        <view class="hero-stat">
+          <text class="hero-num">{{stats.todayBookings}}</text>
+          <text class="hero-label">今日课程</text>
+        </view>
+        <view class="hero-stat">
+          <text class="hero-num">{{stats.pendingBookings}}</text>
+          <text class="hero-label">待确认预约</text>
+        </view>
+        <view class="hero-stat">
+          <text class="hero-num">{{stats.students}}</text>
+          <text class="hero-label">在读学员</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">经营管理</view>
+      </view>
+      <view class="grid">
+        <view class="grid-item" data-url="/packageAdmin/pages/coaches/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-coach"></text></view>
+          <view class="grid-text">教练管理</view>
+        </view>
+        <view class="grid-item" data-url="/packageAdmin/pages/students/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-group"></text></view>
+          <view class="grid-text">学员管理</view>
+        </view>
+        <view class="grid-item" data-url="/packageAdmin/pages/packages/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-coupon"></text></view>
+          <view class="grid-text">课包管理</view>
+        </view>
+        <view class="grid-item" data-url="/packageAdmin/pages/classes/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-tags"></text></view>
+          <view class="grid-text">长训班级</view>
+        </view>
+        <view class="grid-item" data-url="/packageAdmin/pages/slots/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-clock"></text></view>
+          <view class="grid-text">私教时段</view>
+        </view>
+        <view class="grid-item" data-url="/packageAdmin/pages/bookings/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-check-circle"></text></view>
+          <view class="grid-text">约课核销</view>
+        </view>
+        <view class="grid-item" data-url="/packageAdmin/pages/marketing/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-bell"></text></view>
+          <view class="grid-text">营销管理</view>
+        </view>
+        <view class="grid-item" data-url="/packageAdmin/pages/settings/index" bindtap="onGridTap">
+          <view class="grid-icon"><text class="iconfont icon-setting"></text></view>
+          <view class="grid-text">规则设置</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">教练申请</view>
+      </view>
+      <view class="card invite-card" bindtap="goCoachApplications">
+        <view class="row-between">
+          <view class="grow">
+            <view class="h3">教练入驻审批</view>
+            <view class="muted invite-tip">
+              待审批 {{stats.pendingCoachApplications}} 份申请 · 通过后自动开通教练工作台
+            </view>
+          </view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">系统</view>
+      </view>
+      <view class="list">
+        <view class="list-item" bindtap="goOrders">
+          <text class="menu-icon"><text class="iconfont icon-order"></text></text>
+          <view class="grow menu-text">订单管理</view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+        <view class="list-item" bindtap="onInit">
+          <text class="menu-icon"><text class="iconfont icon-add"></text></text>
+          <view class="grow menu-text">初始化场馆数据</view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+        <view class="list-item" data-label="操作日志" bindtap="onComingSoon">
+          <text class="menu-icon"><text class="iconfont icon-order"></text></text>
+          <view class="grow menu-text">操作日志</view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+      </view>
+    </view>
+
+    <view class="footer-note">首次使用请先点「初始化场馆数据」</view>
+  </block>
+</view>

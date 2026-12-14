@@ -1,0 +1,57 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-title"><nav-title text="我的学员" /></view>
+  </view>
+
+  <view class="body">
+    <view class="summary">
+      <view class="summary-item">
+        <text class="summary-num">{{total}}</text>
+        <text class="summary-label">名下学员</text>
+      </view>
+      <view class="summary-line"></view>
+      <view class="summary-item">
+        <text class="summary-num {{renewCount > 0 ? 'num-warn' : ''}}">{{renewCount}}</text>
+        <text class="summary-label">待续费</text>
+      </view>
+    </view>
+
+    <view wx:if="{{needProfile}}" class="card empty-card">
+      <view class="empty-icon"><text class="iconfont icon-lock-open"></text></view>
+      <view class="muted">请先完善教练资料并提交申请</view>
+      <button class="btn btn-primary btn-sm empty-action" bindtap="goMine">去认证</button>
+    </view>
+
+    <view wx:elif="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-group"></text></view>
+      <view class="muted">还没有名下学员，学员由场馆分配，开课后会自动出现在这里</view>
+    </view>
+
+    <view wx:else class="admin-list">
+      <view class="admin-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+        <view class="row" style="gap: 18rpx">
+          <view class="student-avatar">{{item.initial}}</view>
+          <view class="grow">
+            <view class="row" style="gap: 10rpx">
+              <text class="h3">{{item.name}}</text>
+              <text wx:if="{{item.needRenew}}" class="tag tag-danger">待续费</text>
+            </view>
+            <view class="muted student-meta">
+              剩余 {{item.remainLessons}} 节 · {{item.packageCount}} 个课包
+            </view>
+          </view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+        <view class="student-foot">
+          <text class="foot-item">到期 {{item.expireText}}</text>
+          <text class="foot-item">最近上课 {{item.lastLessonText}}</text>
+          <text wx:if="{{item.warnText}}" class="foot-warn">{{item.warnText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <coach-tabbar current="students" />
+</view>

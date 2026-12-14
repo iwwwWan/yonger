@@ -1,0 +1,70 @@
+<view class="page courses" style="--status-top: {{statusHeight}}px">
+  <scroll-brand />
+  <view class="hero">
+    <view class="hero-title">课程与课包</view>
+    <view class="hero-sub">长训打基础 · 私教提成绩</view>
+  </view>
+
+  <view class="body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载课程…</view>
+
+    <block wx:else>
+      <view class="type-tabs">
+        <view
+          wx:for="{{courseTypes}}"
+          wx:key="_id"
+          class="type-tab {{item.active ? 'type-tab-active' : ''}}"
+          data-id="{{item._id}}"
+          bindtap="switchType"
+        >
+          <view class="type-name">{{item.name}}</view>
+          <view class="type-desc">{{item.desc}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{packages.length === 0}}" class="empty">
+        <view class="empty-icon"><text class="iconfont icon-coupon"></text></view>
+        <view class="muted">暂未上架课包，请联系前台</view>
+      </view>
+
+      <view wx:else class="package-list">
+        <view class="package-card" wx:for="{{packages}}" wx:key="_id">
+          <view class="package-top">
+            <view class="grow">
+              <view class="package-name">{{item.name}}</view>
+              <view class="muted">有效期 {{item.validDays}} 天 · 单节约 ¥{{item.unitPrice}}</view>
+            </view>
+            <view class="price">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.priceText}}</text>
+            </view>
+          </view>
+          <view class="package-bottom">
+            <view class="package-lessons">{{item.lessons}} 节课</view>
+            <button class="btn btn-ghost btn-sm" data-id="{{item._id}}" bindtap="onBuyTap">立即购买</button>
+          </view>
+        </view>
+      </view>
+
+      <view class="entry-row">
+        <view class="entry-card entry-class" bindtap="onClassesTap">
+          <view class="entry-icon"><text class="iconfont icon-tags"></text></view>
+          <view class="entry-text">长训班级</view>
+          <view class="entry-sub">固定时段 · 随到随学</view>
+        </view>
+        <view class="entry-card entry-coach" bindtap="onCoachesTap">
+          <view class="entry-icon"><text class="iconfont icon-coach"></text></view>
+          <view class="entry-text">教练团队</view>
+          <view class="entry-sub">选一位合拍的教练</view>
+        </view>
+      </view>
+
+      <view class="tips">
+        <view class="tips-title">购课说明</view>
+        <view class="tips-item">· 课包线下办理后，剩余课时实时同步到「我的」</view>
+        <view class="tips-item">· 长训课按固定班级上课，私教课需提前预约</view>
+        <view class="tips-item">· 开课前 24 小时可免费取消，具体以场馆规则为准</view>
+      </view>
+    </block>
+  </view>
+</view>

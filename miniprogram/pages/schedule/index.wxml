@@ -1,0 +1,45 @@
+<view class="page schedule" style="--status-top: {{statusHeight}}px">
+  <view class="nav">
+    <view class="nav-title"><nav-title text="我的课表" size="{{34}}" /></view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{scope === 'upcoming' ? 'tab-active' : ''}}" data-scope="upcoming" bindtap="switchScope">近期课程</view>
+    <view class="tab {{scope === 'history' ? 'tab-active' : ''}}" data-scope="history" bindtap="switchScope">历史记录</view>
+  </view>
+
+  <view class="body">
+    <view wx:if="{{needLogin}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-lock"></text></view>
+      <view class="muted">登录后查看你的约课记录</view>
+      <button class="btn btn-primary btn-sm empty-action" bindtap="goLoginPage">去登录</button>
+    </view>
+
+    <view wx:elif="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-calendar"></text></view>
+      <view class="muted">{{scope === 'upcoming' ? '暂时没有排课，去预约一节私教课吧' : '还没有历史课程'}}</view>
+    </view>
+
+    <view wx:else class="list">
+      <view class="booking-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="onBookingTap">
+        <view class="booking-head">
+          <view class="booking-date">
+            <text class="booking-day">{{item.dateCn}}</text>
+            <text class="booking-week">{{item.weekday}} · {{item.start}}-{{item.end}}</text>
+          </view>
+          <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="booking-main">
+          <view class="booking-avatar">{{item.initial}}</view>
+          <view class="grow">
+            <view class="booking-name">{{item.studentName}}</view>
+            <view class="muted">{{item.typeLabel}} · 教练 {{item.coachName}}</view>
+          </view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

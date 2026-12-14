@@ -1,0 +1,32 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="规则设置" /></view>
+  </view>
+
+  <view class="admin-body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <block wx:else>
+      <view class="card rules-card">
+        <view class="rules-title">约课与续费规则</view>
+        <view class="rules-desc">这些规则会用于顾客取消约课、教练端续费提醒等场景。</view>
+
+        <view class="form-item rules-item">
+          <view class="form-label">开课前可免费取消（小时）</view>
+          <input class="form-input" type="number" value="{{form.cancelHours}}" data-field="cancelHours" bindinput="onFieldInput" />
+        </view>
+        <view class="form-item rules-item">
+          <view class="form-label">剩余课时低于多少节时提醒续费</view>
+          <input class="form-input" type="number" value="{{form.lowLessonThreshold}}" data-field="lowLessonThreshold" bindinput="onFieldInput" />
+        </view>
+        <view class="form-item rules-item">
+          <view class="form-label">课包到期前多少天提醒</view>
+          <input class="form-input" type="number" value="{{form.expireWarnDays}}" data-field="expireWarnDays" bindinput="onFieldInput" />
+        </view>
+      </view>
+
+      <button class="btn btn-primary btn-block save-btn" loading="{{saving}}" bindtap="onSave">保存设置</button>
+    </block>
+  </view>
+</view>

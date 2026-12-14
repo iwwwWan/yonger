@@ -1,0 +1,64 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-title"><nav-title text="教练中心" /></view>
+  </view>
+
+  <view class="body">
+    <view class="profile">
+      <view class="profile-avatar">{{coachInitial}}</view>
+      <view class="grow">
+        <view class="profile-name">{{coachName}}</view>
+        <view class="profile-role">教练</view>
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat-item">
+        <text class="stat-num">{{todayCount}}</text>
+        <text class="stat-label">今日课程</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{pendingCount}}</text>
+        <text class="stat-label">待确认</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{reviewCount}}</text>
+        <text class="stat-label">待写课评</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{students}}</text>
+        <text class="stat-label">名下学员</text>
+      </view>
+    </view>
+
+    <view wx:if="{{needProfile}}" class="card auth-card">
+      <view class="h3">完善教练资料</view>
+      <view class="muted auth-tip">填写个人资料并提交申请，管理员审批后即可接收排课和学员</view>
+      <button class="btn btn-primary btn-block auth-btn" bindtap="goApply">去完善资料</button>
+    </view>
+
+    <view class="section">
+      <view class="list">
+        <view class="list-item" bindtap="goCustomer">
+          <text class="menu-icon"><text class="iconfont icon-home"></text></text>
+          <view class="grow">切换到顾客端</view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+        <view class="list-item" bindtap="goApply">
+          <text class="menu-icon"><text class="iconfont icon-lock-open"></text></text>
+          <view class="grow">教练资料</view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+        <view class="list-item" bindtap="onContact">
+          <text class="menu-icon"><text class="iconfont icon-phone"></text></text>
+          <view class="grow">联系场馆</view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+      </view>
+    </view>
+
+    <view class="footer-note">蓝鳍游泳馆 · 教练工作台</view>
+  </view>
+
+  <coach-tabbar current="mine" />
+</view>

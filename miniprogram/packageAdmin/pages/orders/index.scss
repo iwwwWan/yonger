@@ -1,0 +1,57 @@
+.status-tabs {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+  overflow-x: auto;
+}
+
+.status-tab {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  font-size: 24rpx;
+  color: var(--text-2);
+  flex: none;
+}
+
+.status-tab-on {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+.loading-text {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--brand-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.order-meta {
+  margin-top: 8rpx;
+}
+
+.order-no {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+}
+
+.card-actions {
+  display: flex;
+  gap: 14rpx;
+  justify-content: flex-end;
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.order-reason {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #b91c1c;
+}

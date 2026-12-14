@@ -1,0 +1,50 @@
+.coach-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  background: rgba(255, 255, 255, 0.98);
+  padding-bottom: calc(10rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -8rpx 30rpx rgba(15, 23, 42, 0.08);
+}
+
+.ct-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 108rpx;
+  color: #94a3b8;
+}
+
+.ct-item:active {
+  opacity: 0.7;
+}
+
+.ct-icon {
+  font-size: 36rpx;
+  line-height: 1;
+  filter: grayscale(100%);
+  opacity: 0.7;
+}
+
+.ct-label {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+}
+
+.ct-on {
+  color: #0284c7;
+}
+
+.ct-on .ct-icon {
+  filter: none;
+  opacity: 1;
+}
+
+.ct-on .ct-label {
+  font-weight: 600;
+}

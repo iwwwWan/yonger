@@ -1,0 +1,15 @@
+{
+  "name": "miniprogram-ts-sass-quickstart",
+  "version": "1.0.0",
+  "description": "蓝鳍游泳馆运维小程序",
+  "scripts": {
+    "typecheck": "npx -y -p typescript@5.4 tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "",
+  "dependencies": {},
+  "devDependencies": {
+    "miniprogram-api-typings": "^2.8.3-1"
+  }
+}

@@ -1,0 +1,44 @@
+<view class="login" style="--status-top: {{statusHeight}}px">
+  <view class="sky">
+    <view class="wave wave-1"></view>
+    <view class="wave wave-2"></view>
+    <view class="wave wave-3"></view>
+  </view>
+
+  <view class="hero">
+    <view class="logo"><view class="logo-drop"></view></view>
+    <view class="brand">{{brand.name}}</view>
+    <view class="slogan">{{brand.slogan}}</view>
+  </view>
+
+  <view class="features">
+    <view class="feature">
+      <text class="feature-icon"><text class="iconfont icon-calendar"></text></text>
+      <text class="feature-title">约课查课</text>
+      <text class="feature-desc">课表、教练、余课一目了然</text>
+    </view>
+    <view class="feature">
+      <text class="feature-icon"><text class="iconfont icon-edit"></text></text>
+      <text class="feature-title">课评反馈</text>
+      <text class="feature-desc">每节课都有教练点评</text>
+    </view>
+    <view class="feature">
+      <text class="feature-icon"><text class="iconfont icon-coupon"></text></text>
+      <text class="feature-title">课包续费</text>
+      <text class="feature-desc">剩余课时和到期提醒</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn-primary btn-block login-btn" loading="{{loading}}" bindtap="onLogin">
+      {{loading ? '正在进入…' : '微信一键进入'}}
+    </button>
+    <view class="browse" bindtap="onCustomerTap">先随便看看</view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+  </view>
+
+  <view class="footer">
+    <text>登录即表示同意场馆服务条款</text>
+    <text>教练请先提交入驻申请，由管理员审批</text>
+  </view>
+</view>

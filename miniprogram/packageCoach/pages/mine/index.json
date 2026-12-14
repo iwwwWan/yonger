@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "coach-tabbar": "/components/coach-tabbar/index"
+  }
+}

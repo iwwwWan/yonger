@@ -1,0 +1,65 @@
+.loading-text {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.total-card {
+  padding: 30rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(145deg, #075985, #0ea5e9);
+  color: #fff;
+  box-shadow: 0 16rpx 36rpx rgba(2, 132, 199, 0.26);
+  margin-bottom: 20rpx;
+}
+
+.total-label {
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.total-value {
+  margin-top: 6rpx;
+  font-size: 48rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.price {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--brand-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-meta {
+  margin-top: 8rpx;
+}
+
+.history-row {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 14rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 14rpx;
+  background: #f5f8fc;
+}
+
+.history-item {
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+.history-remain {
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+.history-expire {
+  margin-top: 12rpx;
+}

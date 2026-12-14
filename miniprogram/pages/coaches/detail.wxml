@@ -1,0 +1,57 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="教练详情" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="admin-body muted loading-text">正在加载…</view>
+
+  <view wx:elif="{{coach}}" class="admin-body">
+    <view class="coach-hero">
+      <image wx:if="{{coach.avatar}}" class="hero-avatar" src="{{coach.avatar}}" mode="aspectFill" />
+      <view wx:else class="hero-avatar hero-avatar-text">{{initial}}</view>
+      <view class="hero-name">{{coach.name}}</view>
+      <view class="hero-tags">
+        <text class="pill">{{coach.years || 0}} 年教龄</text>
+        <text wx:if="{{tagsText}}" class="pill">{{tagsText}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">教练简介</view>
+      </view>
+      <view class="card intro-card">{{coach.intro || '专注游泳教学，帮助每位学员稳步进步。'}}</view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">可约时段</view>
+        <view class="section-more">{{fromDate}} 起 14 天</view>
+      </view>
+
+      <view wx:if="{{days.length === 0}}" class="card empty-card">
+        <view class="muted">近期还没有开放时段，请联系场馆安排</view>
+      </view>
+
+      <view wx:else class="day-list">
+        <view class="day-card" wx:for="{{days}}" wx:key="date">
+          <view class="day-head">
+            <text class="day-date">{{item.dateText}}</text>
+            <text class="muted">{{item.weekday}}</text>
+          </view>
+          <view class="slot-grid">
+            <view
+              class="slot-chip"
+              wx:for="{{item.slots}}"
+              wx:for-item="slot"
+              wx:key="_id"
+              data-id="{{slot._id}}"
+              bindtap="onSlotTap"
+            >{{slot.timeText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

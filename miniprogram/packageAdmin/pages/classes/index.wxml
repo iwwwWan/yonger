@@ -1,0 +1,116 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="长训班级" /></view>
+    <view class="admin-nav-action" bindtap="openCreate">+ 新增</view>
+  </view>
+
+  <view class="admin-body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-tags"></text></view>
+      <view class="muted">还没有长训班级，点右上角新增</view>
+    </view>
+
+    <view wx:else class="admin-list">
+      <view class="admin-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="openEdit">
+        <view class="row-between">
+          <view class="row" style="gap: 12rpx">
+            <text class="h3">{{item.name}}</text>
+            <text class="tag {{item.statusClass}}">{{item.statusLabel}}</text>
+          </view>
+          <text class="muted">{{item.enrolled || 0}}/{{item.capacity}} 人</text>
+        </view>
+        <view class="class-meta">
+          <text class="tag tag-brand">{{item.courseTypeName}}</text>
+          <text class="muted">教练 {{item.coachName}}</text>
+        </view>
+        <view class="muted class-time">{{item.schedulesText}}</view>
+        <view class="muted class-time">{{item.timeText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <bottom-sheet show="{{showSheet}}" title="{{form.id ? '编辑班级' : '新增班级'}}" bind:close="closeSheet">
+    <view class="form-item">
+      <view class="form-label">班级名称<text class="form-required">*</text></view>
+      <input class="form-input" placeholder="如 儿童长训 A 班" value="{{form.name}}" data-field="name" bindinput="onFieldInput" />
+    </view>
+    <view class="form-row">
+      <view class="form-item">
+        <view class="form-label">课程类型<text class="form-required">*</text></view>
+        <picker mode="selector" range="{{courseTypeNames}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="form-picker {{form.courseTypeId ? '' : 'form-picker-empty'}}">
+            <text>{{form.courseTypeName || '请选择'}}</text>
+            <text class="iconfont icon-arrow-right form-arrow"></text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <view class="form-label">教练<text class="form-required">*</text></view>
+        <picker mode="selector" range="{{coachNames}}" value="{{coachIndex}}" bindchange="onCoachChange">
+          <view class="form-picker {{form.coachId ? '' : 'form-picker-empty'}}">
+            <text>{{form.coachName || '请选择'}}</text>
+            <text class="iconfont icon-arrow-right form-arrow"></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+    <view class="form-row">
+      <view class="form-item">
+        <view class="form-label">容量</view>
+        <input class="form-input" type="number" placeholder="10" value="{{form.capacity}}" data-field="capacity" bindinput="onFieldInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">状态</view>
+        <view class="chips">
+          <view class="chip {{form.status === 'active' ? 'chip-on' : ''}}" data-status="active" bindtap="onStatusTap">招生中</view>
+          <view class="chip {{form.status === 'inactive' ? 'chip-on' : ''}}" data-status="inactive" bindtap="onStatusTap">停用</view>
+        </view>
+      </view>
+    </view>
+    <view class="form-row">
+      <view class="form-item">
+        <view class="form-label">开课日期</view>
+        <picker mode="date" value="{{form.startDate}}" bindchange="onStartDateChange">
+          <view class="form-picker"><text>{{form.startDate}}</text><text class="iconfont icon-arrow-right form-arrow"></text></view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <view class="form-label">结课日期</view>
+        <picker mode="date" value="{{form.endDate}}" bindchange="onEndDateChange">
+          <view class="form-picker"><text>{{form.endDate}}</text><text class="iconfont icon-arrow-right form-arrow"></text></view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">上课时段<text class="form-required">*</text></view>
+      <view class="schedule-row" wx:for="{{form.schedules}}" wx:key="index">
+        <picker mode="selector" range="{{weekdayNames}}" value="{{item.weekday - 1}}" data-index="{{index}}" bindchange="onWeekdayChange">
+          <view class="schedule-row-picker">{{weekdayNames[item.weekday - 1]}}</view>
+        </picker>
+        <picker mode="time" value="{{item.start}}" data-index="{{index}}" data-field="start" bindchange="onTimeChange">
+          <view class="schedule-row-picker">{{item.start}}</view>
+        </picker>
+        <text class="muted">-</text>
+        <picker mode="time" value="{{item.end}}" data-index="{{index}}" data-field="end" bindchange="onTimeChange">
+          <view class="schedule-row-picker">{{item.end}}</view>
+        </picker>
+        <view class="schedule-del" data-index="{{index}}" bindtap="removeSchedule"><text class="iconfont icon-close"></text></view>
+      </view>
+      <view class="add-row" bindtap="addSchedule">+ 添加时段</view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <textarea class="form-textarea" maxlength="200" placeholder="适合人群、泳道安排等" value="{{form.note}}" data-field="note" bindinput="onFieldInput"></textarea>
+    </view>
+
+    <view class="form-actions">
+      <button class="btn btn-plain" bindtap="closeSheet">取消</button>
+      <button class="btn btn-primary" loading="{{saving}}" bindtap="onSave">保存</button>
+    </view>
+  </bottom-sheet>
+</view>

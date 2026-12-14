@@ -1,0 +1,33 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="教练团队" /></view>
+  </view>
+
+  <view class="admin-body">
+    <view wx:if="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty">
+      <view class="empty-icon"><text class="iconfont icon-coach"></text></view>
+      <view class="muted">教练信息整理中，请稍后再来看看</view>
+    </view>
+
+    <view wx:else class="admin-list">
+      <view class="admin-card coach-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+        <view class="row" style="gap: 24rpx">
+          <image wx:if="{{item.avatar}}" class="coach-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <view wx:else class="coach-avatar coach-avatar-text">{{item.initial}}</view>
+          <view class="grow">
+            <view class="row" style="gap: 12rpx">
+              <text class="h3">{{item.name}}</text>
+              <text class="tag tag-brand">{{item.years || 0}} 年教龄</text>
+            </view>
+            <view wx:if="{{item.tagsText}}" class="coach-tags">{{item.tagsText}}</view>
+            <view class="muted coach-intro ellipsis">{{item.intro || '专注游泳教学，帮助每位学员进步'}}</view>
+          </view>
+          <text class="iconfont icon-arrow-right list-arrow"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

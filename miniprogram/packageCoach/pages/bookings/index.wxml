@@ -1,0 +1,152 @@
+<view class="page {{selectMode ? 'page-select' : ''}}" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-title"><nav-title text="我的排课" /></view>
+    <view class="admin-nav-action" bindtap="goToday">今天</view>
+  </view>
+
+  <view class="body">
+    <view class="date-bar">
+      <view class="date-arrow" data-delta="-1" bindtap="shiftDay"><text class="iconfont icon-arrow-left"></text></view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="date-main">{{date}}</view>
+      </picker>
+      <view class="date-arrow" data-delta="1" bindtap="shiftDay"><text class="iconfont icon-arrow-right"></text></view>
+      <view class="scope-switch">
+        <view class="scope-item {{scope === 'day' ? 'scope-on' : ''}}" data-scope="day" bindtap="switchScope">日</view>
+        <view class="scope-item {{scope === 'week' ? 'scope-on' : ''}}" data-scope="week" bindtap="switchScope">周</view>
+      </view>
+    </view>
+
+    <view class="status-tabs">
+      <view
+        wx:for="{{statusTabs}}"
+        wx:key="key"
+        class="status-tab {{status === item.key ? 'status-tab-on' : ''}}"
+        data-status="{{item.key}}"
+        bindtap="onStatusTap"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="filter-row">
+      <view class="type-switch">
+        <view
+          wx:for="{{typeTabs}}"
+          wx:key="key"
+          class="type-item {{type === item.key ? 'type-on' : ''}}"
+          data-type="{{item.key}}"
+          bindtap="onTypeTap"
+        >{{item.label}}</view>
+      </view>
+      <picker
+        class="student-picker"
+        mode="selector"
+        range="{{studentNames}}"
+        value="{{studentIndex}}"
+        bindchange="onStudentChange"
+      >
+        <view class="filter-pill">
+          <text class="iconfont icon-student"></text>
+          <text class="filter-pill-text">{{studentNames[studentIndex]}}</text>
+          <text class="iconfont icon-arrow-down filter-arrow"></text>
+        </view>
+      </picker>
+      <view class="batch-entry {{selectMode ? 'batch-entry-on' : ''}}" bindtap="toggleSelectMode">
+        {{selectMode ? '退出批量' : '批量确认'}}
+      </view>
+    </view>
+
+    <view wx:if="{{needProfile}}" class="card empty-card">
+      <view class="empty-icon"><text class="iconfont icon-lock-open"></text></view>
+      <view class="muted">请先在「我的」完善教练资料并提交申请</view>
+      <button class="btn btn-primary btn-sm empty-action" bindtap="goRedeem">去认证</button>
+    </view>
+
+    <view wx:elif="{{loading}}" class="muted loading-text">正在加载…</view>
+
+    <block wx:else>
+      <view wx:if="{{!selectMode && slotDays.length > 0}}" class="slot-section">
+        <view class="slot-head">
+          <text class="slot-title">我的可约时段</text>
+          <text class="muted">{{scope === 'day' ? '当天' : '本周'}} {{slotCount}} 个</text>
+        </view>
+        <view class="slot-day" wx:for="{{slotDays}}" wx:key="date">
+          <view class="slot-date">{{item.dateText}} {{item.weekday}}</view>
+          <view class="slot-chips">
+            <view
+              class="slot-chip {{slot.statusClass}}"
+              wx:for="{{item.list}}"
+              wx:for-item="slot"
+              wx:key="_id"
+            >
+              <text class="slot-time">{{slot.start}}-{{slot.end}}</text>
+              <text class="slot-meta">{{slot.statusLabel}} · {{slot.booked}}/{{slot.capacity}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{days.length === 0}}" class="empty">
+        <view class="empty-icon"><text class="iconfont icon-calendar"></text></view>
+        <view class="muted">{{scope === 'day' ? '这一天没有课程' : '这一周没有课程'}}</view>
+      </view>
+
+      <view wx:else class="day-groups">
+        <view class="day-group" wx:for="{{days}}" wx:key="date">
+          <view class="day-head">
+            <text class="day-title">{{item.dateText}}</text>
+            <text class="muted">{{item.weekday}} · {{item.list.length}} 节</text>
+          </view>
+          <view class="admin-list">
+            <view
+              class="admin-card class-card {{selectMode ? 'class-card-select' : ''}}"
+              wx:for="{{item.list}}"
+              wx:for-item="booking"
+              wx:key="_id"
+              data-id="{{booking._id}}"
+              bindtap="onCardTap"
+            >
+              <view class="row" style="gap: 18rpx">
+                <view wx:if="{{selectMode}}" class="check-box {{booking.checked ? 'check-on' : ''}}">
+                  <text wx:if="{{booking.checked}}" class="iconfont icon-check"></text>
+                </view>
+                <view class="time-box">
+                  <view class="time-start">{{booking.start}}</view>
+                  <view class="muted">{{booking.end}}</view>
+                </view>
+                <view class="grow">
+                  <view class="row" style="gap: 10rpx">
+                    <text class="h3">{{booking.studentName}}</text>
+                    <text class="tag tag-gray">{{booking.typeLabel}}</text>
+                  </view>
+                  <view class="muted class-meta">{{booking.statusLabel}}</view>
+                </view>
+                <text class="tag {{booking.statusClass}}">{{booking.statusLabel}}</text>
+              </view>
+              <view wx:if="{{!selectMode && booking.canCancel}}" class="card-actions">
+                <button
+                  class="btn btn-plain btn-sm"
+                  data-id="{{booking._id}}"
+                  loading="{{actingId === booking._id}}"
+                  catchtap="onCancelBooking"
+                >取消预约</button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{selectMode}}" class="batch-bar">
+    <view class="batch-all" bindtap="toggleSelectAll">{{allSelected ? '取消全选' : '全选'}}</view>
+    <view class="batch-count">已选 <text class="batch-count-num">{{selectedCount}}</text> 节</view>
+    <button
+      class="btn btn-primary btn-sm batch-confirm"
+      disabled="{{selectedCount === 0}}"
+      loading="{{confirming}}"
+      bindtap="onBatchConfirm"
+    >批量确认</button>
+  </view>
+
+  <coach-tabbar current="bookings" />
+</view>

@@ -1,0 +1,89 @@
+<view class="page detail-page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="订单详情" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="admin-body muted loading-text">正在加载…</view>
+
+  <view wx:elif="{{order}}" class="admin-body">
+    <view class="status-card">
+      <view class="row-between">
+        <text class="status-label">{{statusLabel}}</text>
+        <text class="tag {{statusClass}}">{{statusLabel}}</text>
+      </view>
+      <view class="status-desc">{{statusDesc}}</view>
+      <view wx:if="{{order.status === 'rejected' && order.rejectReason}}" class="status-reason">
+        未通过原因：{{order.rejectReason}}
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">订单信息</view>
+      </view>
+      <view class="list">
+        <view class="list-item">
+          <text class="info-label">课包</text>
+          <view class="grow"></view>
+          <text class="info-value">{{order.packageName}}</text>
+        </view>
+        <view class="list-item">
+          <text class="info-label">学员</text>
+          <view class="grow"></view>
+          <text class="info-value">{{order.studentName}}</text>
+        </view>
+        <view class="list-item">
+          <text class="info-label">课时</text>
+          <view class="grow"></view>
+          <text class="info-value">{{order.lessons}} 节 · 有效期 {{order.validDays}} 天</text>
+        </view>
+        <view class="list-item">
+          <text class="info-label">金额</text>
+          <view class="grow"></view>
+          <text class="info-value price">¥{{amountText}}</text>
+        </view>
+        <view class="list-item">
+          <text class="info-label">下单时间</text>
+          <view class="grow"></view>
+          <text class="info-value">{{createdText}}</text>
+        </view>
+        <view wx:if="{{paidText}}" class="list-item">
+          <text class="info-label">支付时间</text>
+          <view class="grow"></view>
+          <text class="info-value">{{paidText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">订单号</view>
+      </view>
+      <view class="order-no-card" bindtap="onCopyOrderNo">
+        <text class="order-no">{{order.orderNo}}</text>
+        <text class="copy-text">复制</text>
+      </view>
+    </view>
+
+    <view wx:if="{{canSubmitPayment}}" class="action-area">
+      <button class="btn btn-primary btn-block" bindtap="onContact">联系场馆付款</button>
+      <button class="btn btn-ghost btn-block" loading="{{submitting}}" bindtap="onSubmitPayment">我已线下付款</button>
+      <button class="btn btn-plain btn-block" loading="{{cancelling}}" bindtap="onCancel">取消订单</button>
+    </view>
+
+    <view wx:elif="{{order.status === 'reviewing'}}" class="action-area">
+      <button class="btn btn-ghost btn-block" bindtap="onContact">联系场馆确认付款</button>
+      <button class="btn btn-plain btn-block" bindtap="goOrders">返回订单列表</button>
+    </view>
+
+    <view wx:elif="{{order.status === 'rejected'}}" class="action-area">
+      <button class="btn btn-ghost btn-block" bindtap="onContact">联系场馆处理</button>
+      <button class="btn btn-plain btn-block" bindtap="goOrders">返回订单列表</button>
+    </view>
+
+    <view wx:else class="action-area">
+      <button class="btn btn-ghost btn-block" bindtap="goOrders">返回订单列表</button>
+    </view>
+  </view>
+</view>

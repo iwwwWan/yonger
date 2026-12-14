@@ -1,0 +1,95 @@
+<view class="page booking-page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="预约私教" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="admin-body muted loading-text">正在加载…</view>
+
+  <block wx:else>
+    <view class="admin-body booking-body">
+      <view wx:if="{{coach}}" class="coach-line">
+        <image wx:if="{{coach.avatar}}" class="coach-mini" src="{{coach.avatar}}" mode="aspectFill" />
+        <view wx:else class="coach-mini coach-mini-text">{{coachInitial}}</view>
+        <view class="grow">
+          <view class="h3">{{coach.name}}</view>
+          <view class="muted">{{coach.years || 0}} 年教龄 · 一对一定制教学</view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <view class="section-title">上课学员</view>
+          <view class="section-more" bindtap="goMine">+ 添加学员</view>
+        </view>
+        <view wx:if="{{students.length === 0}}" class="card empty-card" bindtap="goMine">
+          <view class="muted">还没有学员，先去「我的」添加一位学员</view>
+        </view>
+        <view wx:else class="student-chips">
+          <view
+            class="student-choice {{selectedStudentId === item._id ? 'student-choice-on' : ''}}"
+            wx:for="{{students}}"
+            wx:key="_id"
+            data-id="{{item._id}}"
+            bindtap="onStudentTap"
+          >
+            <view class="choice-avatar">{{item.initial}}</view>
+            <view class="choice-info">
+              <view class="choice-name">{{item.name}}</view>
+              <view class="choice-lesson {{item.privateRemain > 0 ? '' : 'choice-lesson-empty'}}">
+                私教 {{item.privateRemain}} 节
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <view class="section-title">选择时段</view>
+          <view wx:if="{{selectedCount > 0}}" class="section-more" bindtap="onClearSlots">已选 {{selectedCount}} 个 · 清空</view>
+          <view wx:else class="section-more">未来 14 天 · 可多选</view>
+        </view>
+        <view wx:if="{{days.length === 0}}" class="card empty-card">
+          <view class="muted">该教练近期没有可约时段</view>
+        </view>
+        <view wx:else class="day-list">
+          <view class="day-card" wx:for="{{days}}" wx:key="date">
+            <view class="day-head">
+              <text class="day-date">{{item.dateText}}</text>
+              <text class="muted">{{item.weekday}}</text>
+            </view>
+            <view class="slot-grid">
+              <view
+                class="slot-chip {{slot.on ? 'slot-chip-on' : ''}}"
+                wx:for="{{item.slots}}"
+                wx:for-item="slot"
+                wx:key="_id"
+                data-id="{{slot._id}}"
+                bindtap="onSlotTap"
+              >{{slot.timeText}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="tip-card">
+        <view class="tip-title">预约说明</view>
+        <view class="tip-item">· 可一次选择未来 14 天内的多个时段，统一提交</view>
+        <view class="tip-item">· 提交后需教练确认，确认结果在「课表」查看</view>
+        <view class="tip-item">· 上课前教练会核销 1 节课时</view>
+        <view class="tip-item">· 开课前 24 小时可取消，临近开课请联系场馆</view>
+      </view>
+    </view>
+
+    <view class="submit-bar">
+      <view class="grow">
+        <view class="submit-label">{{selectedText}}</view>
+        <view class="muted">{{submitHint}}</view>
+      </view>
+      <button class="btn btn-primary submit-btn" disabled="{{!canSubmit}}" loading="{{submitting}}" bindtap="onSubmit">
+        {{selectedCount > 1 ? '批量提交预约' : '提交预约'}}
+      </button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,106 @@
+.tabs {
+  display: flex;
+  padding: 6rpx;
+  background: #e8eef5;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.tab-on {
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(15, 23, 42, 0.06);
+}
+
+.loading-text {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.banner-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.banner-thumb {
+  width: 160rpx;
+  height: 100rpx;
+  border-radius: 14rpx;
+  background: var(--brand-soft);
+  flex: none;
+}
+
+.banner-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-date {
+  margin-top: 8rpx;
+}
+
+.campaign-summary {
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  flex: none;
+}
+
+.item-action {
+  font-size: 23rpx;
+  color: var(--brand-strong);
+  padding: 4rpx 0;
+}
+
+.item-danger {
+  color: var(--danger);
+}
+
+.upload-box {
+  width: 100%;
+  height: 240rpx;
+  border-radius: 20rpx;
+  background: #f5f8fc;
+  border: 2rpx dashed #cbd5e1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-img {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.upload-plus {
+  font-size: 48rpx;
+  color: #94a3b8;
+}

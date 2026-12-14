@@ -1,0 +1,19 @@
+<view class="page" style="--status-top: {{statusHeight}}px">
+  <view class="admin-nav">
+    <view class="admin-nav-back" bindtap="onBack"><text class="iconfont icon-arrow-left"></text></view>
+    <view class="admin-nav-title"><nav-title text="场馆活动" /></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="admin-body muted loading-text">正在加载…</view>
+
+  <view wx:elif="{{campaign}}" class="admin-body">
+    <image wx:if="{{campaign.cover}}" class="cover" src="{{campaign.cover}}" mode="aspectFill" />
+    <view class="article">
+      <view class="article-title">{{campaign.title}}</view>
+      <view class="article-date">{{dateText}}</view>
+      <view class="article-summary">{{campaign.summary}}</view>
+      <view class="article-content">{{campaign.content || campaign.summary}}</view>
+    </view>
+    <view class="contact-tip">活动详情可到前台或联系教练咨询</view>
+  </view>
+</view>

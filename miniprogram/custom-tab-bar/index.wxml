@@ -1,0 +1,12 @@
+<view class="tabbar">
+  <view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tabbar-item {{selected === index ? 'tabbar-item-on' : ''}}"
+    data-index="{{index}}"
+    bindtap="onTap"
+  >
+    <text class="iconfont {{item.icon}} tabbar-icon"></text>
+    <text class="tabbar-label">{{item.text}}</text>
+  </view>
+</view>

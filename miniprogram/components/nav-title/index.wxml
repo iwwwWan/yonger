@@ -1,0 +1,1 @@
+<text class="nav-title-text" style="font-size: {{size}}rpx">{{scrolled ? appName : text}}</text>

@@ -1,0 +1,14 @@
+<view class="sheet-root {{show ? 'sheet-show' : ''}}">
+  <view class="sheet-mask" catchtap="onClose"></view>
+  <view class="sheet-panel" style="{{panelStyle}}" catchtap="noop">
+    <view class="sheet-grip"></view>
+    <view class="sheet-head">
+      <view class="sheet-title">{{title}}</view>
+      <view class="sheet-close" catchtap="onClose"><text class="iconfont icon-close"></text></view>
+    </view>
+    <view class="sheet-body">
+      <slot></slot>
+    </view>
+    <view class="sheet-safe"></view>
+  </view>
+</view>
