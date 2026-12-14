@@ -166,22 +166,20 @@ exports.main = async () => {
   const { OPENID } = cloud.getWXContext()
   if (!OPENID) return { code: 401, message: '请在小程序内调用初始化' }
 
-  const created = await ensureCollections()
-
   const users = db.collection('users')
   const found = await users.where({ openid: OPENID }).limit(1).get()
   if (!found.data.length) {
     return { code: 401, message: '请先在小程序里完成一次登录，再执行初始化' }
   }
   const user = found.data[0]
-
-  let becameAdmin = false
-  const adminCount = await count('users')
-  const admins = await users.where({ role: 'admin' }).limit(1).get()
-  if (!admins.data.length) {
-    await users.doc(user._id).update({ data: { role: 'admin' } })
-    becameAdmin = true
+  if (user.role !== 'admin') {
+    return { code: 403, message: '请先在云开发控制台把当前账号 role 设为 admin，再执行初始化' }
   }
+
+  // 只有管理员才能创建集合和种子数据；首个管理员必须由控制台设置
+  const created = await ensureCollections()
+  const userCount = await count('users')
+  const becameAdmin = false
 
   const seeded = {
     courseTypes: await seedCourseTypes(),
@@ -198,7 +196,7 @@ exports.main = async () => {
       role: becameAdmin ? 'admin' : user.role,
       seeded,
       collectionCount: COLLECTIONS.length,
-      userCount: adminCount,
+      userCount,
     },
   }
 }

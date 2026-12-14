@@ -86,15 +86,6 @@ function makeOrderNo() {
   return 'SW' + stamp + String(Math.floor(Math.random() * 9000) + 1000)
 }
 
-function randomCode(len) {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-  let code = ''
-  for (let i = 0; i < len; i += 1) {
-    code += chars[Math.floor(Math.random() * chars.length)]
-  }
-  return code
-}
-
 async function getUser(openid) {
   const users = await safeGet('users', { where: { openid }, limit: 1 })
   return users[0] || null
@@ -116,7 +107,6 @@ async function ensureCollection(name) {
 const ACTION_COLLECTIONS = {
   'customer.classes': ['classes', 'classEnrollments', 'courseTypes'],
   'customer.saveStudent': ['students'],
-  'customer.redeemCoachInvite': ['coaches', 'inviteCodes', 'coachBlacklist'],
   'customer.coachApplication': ['coachApplications', 'coachBlacklist', 'coaches'],
   'customer.submitCoachApplication': ['coachApplications', 'coachBlacklist', 'coaches'],
   'customer.createPrivateBooking': ['bookings', 'slots', 'studentPackages'],
@@ -133,7 +123,6 @@ const ACTION_COLLECTIONS = {
   'coach.completeBooking': ['bookings', 'studentPackages', 'reviews'],
   'coach.saveReview': ['reviews', 'bookings'],
   'admin.setUserRole': ['coaches', 'auditLogs', 'coachBlacklist'],
-  'admin.createInvite': ['inviteCodes'],
   'admin.saveCoach': ['coaches', 'coachBlacklist'],
   'admin.coaches': ['coaches'],
   'admin.coachApplications': ['coachApplications'],
@@ -224,6 +213,24 @@ async function fillCourseTypeNames(list) {
 async function getCoachProfile(user) {
   const list = await safeGet('coaches', { where: { userId: user._id }, limit: 1 })
   return list[0] || null
+}
+
+/** 顾客端只返回可公开的教练字段，避免泄露 userId、手机号等内部信息 */
+function publicCoach(coach) {
+  if (!coach) return null
+  return {
+    _id: coach._id,
+    name: coach.name || '',
+    avatar: coach.avatar || '',
+    tags: coach.tags || [],
+    intro: coach.intro || '',
+    years: Number(coach.years) || 0,
+  }
+}
+
+/** 管理端搜索关键字转义，避免正则特殊字符影响查询 */
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 const MS_DAY = 24 * 60 * 60 * 1000
@@ -351,6 +358,42 @@ async function myStudentIds(user) {
     limit: 50,
   })
   return students.map((s) => s._id)
+}
+
+/** 计算学员每个私教课包的可约课时：课包剩余 - 已占用预约 */
+async function getAvailablePrivatePackages(studentId, today) {
+  const [packages, reserved] = await Promise.all([
+    safeGet('studentPackages', {
+      where: { studentId, courseType: 'private', status: 'active' },
+      limit: 50,
+    }),
+    safeGet('bookings', {
+      where: {
+        studentId,
+        type: 'private',
+        status: _.in(['pending', 'confirmed']),
+      },
+      limit: 500,
+    }),
+  ])
+  const reservedMap = {}
+  reserved.forEach((booking) => {
+    if (booking.studentPackageId) {
+      reservedMap[booking.studentPackageId] = (reservedMap[booking.studentPackageId] || 0) + 1
+    }
+  })
+  return packages
+    .filter((pkg) => Number(pkg.remainLessons) > 0 && pkg.expireDate >= today)
+    .map((pkg) =>
+      Object.assign({}, pkg, {
+        available: Math.max(
+          0,
+          (Number(pkg.remainLessons) || 0) - (reservedMap[pkg._id] || 0),
+        ),
+      }),
+    )
+    .filter((pkg) => pkg.available > 0)
+    .sort((a, b) => String(a.expireDate).localeCompare(String(b.expireDate)))
 }
 
 async function sumRemainLessons(studentIds) {
@@ -526,7 +569,7 @@ const handlers = {
       orderBy: ['sort', 'asc'],
       limit: 50,
     })
-    return { list }
+    return { list: list.map(publicCoach) }
   },
 
   'customer.marketing': async () => {
@@ -760,7 +803,7 @@ const handlers = {
       limit: 1,
     })
     if (!coaches.length) throw new Error('教练不存在或已停用')
-    return { coach: coaches[0] }
+    return { coach: publicCoach(coaches[0]) }
   },
 
   'customer.slots': async ({ payload }) => {
@@ -819,9 +862,24 @@ const handlers = {
           mine
             .filter((p) => p.courseType === type)
             .reduce((total, p) => total + (Number(p.remainLessons) || 0), 0)
-        const reservedCount = reserved.filter((b) => b.studentId === s._id).length
+        const reservedMap = {}
+        reserved
+          .filter((b) => b.studentId === s._id)
+          .forEach((b) => {
+            if (b.studentPackageId) {
+              reservedMap[b.studentPackageId] = (reservedMap[b.studentPackageId] || 0) + 1
+            }
+          })
+        const privateRemain = mine
+          .filter((p) => p.courseType === 'private')
+          .reduce(
+            (total, p) =>
+              total +
+              Math.max(0, (Number(p.remainLessons) || 0) - (reservedMap[p._id] || 0)),
+            0,
+          )
         return Object.assign({}, s, {
-          privateRemain: Math.max(0, sumBy('private') - reservedCount),
+          privateRemain,
           longRemain: sumBy('long'),
         })
       }),
@@ -850,13 +908,8 @@ const handlers = {
     if (slot.date < today) throw new Error('不能预约过去的时段')
     if (slot.date > addDays(today, 13)) throw new Error('只能预约未来 14 天内的时段')
 
-    const packages = await safeGet('studentPackages', {
-      where: { studentId, courseType: 'private', status: 'active' },
-      limit: 20,
-    })
-    const usable = packages
-      .filter((p) => Number(p.remainLessons) > 0 && p.expireDate >= today)
-      .sort((a, b) => String(a.expireDate).localeCompare(String(b.expireDate)))[0]
+    const usablePackages = await getAvailablePrivatePackages(studentId, today)
+    const usable = usablePackages[0]
     if (!usable) throw new Error('该学员没有可用的私教课时，请先联系前台购买课包')
 
     const duplicated = await safeGet('bookings', {
@@ -941,23 +994,11 @@ const handlers = {
       }
     }
 
-    const packages = await safeGet('studentPackages', {
-      where: { studentId, courseType: 'private', status: 'active' },
-      limit: 20,
-    })
-    const usablePackages = packages
-      .filter((p) => Number(p.remainLessons) > 0 && p.expireDate >= today)
-      .sort((a, b) => String(a.expireDate).localeCompare(String(b.expireDate)))
-    const totalRemain = usablePackages.reduce((sum, p) => sum + (Number(p.remainLessons) || 0), 0)
+    const usablePackages = await getAvailablePrivatePackages(studentId, today)
+    const availableLessons = usablePackages.reduce((sum, p) => sum + p.available, 0)
     if (!usablePackages.length) throw new Error('该学员没有可用的私教课时，请先联系前台购买课包')
-    const bookedCount = await safeCount('bookings', {
-      studentId,
-      type: 'private',
-      status: _.in(['pending', 'confirmed']),
-    })
-    const availableLessons = totalRemain - bookedCount
     if (availableLessons < slotIds.length) {
-      throw new Error(`该学员当前可约 ${Math.max(0, availableLessons)} 节，无法一次预约 ${slotIds.length} 个时段`)
+      throw new Error(`该学员当前可约 ${availableLessons} 节，无法一次预约 ${slotIds.length} 个时段`)
     }
 
     // 一个订单可能跨多个课包，按到期时间从早到晚分配课时
@@ -967,7 +1008,7 @@ const handlers = {
     for (let i = 0; i < slotIds.length; i += 1) {
       while (
         packageCursor < usablePackages.length &&
-        packageUsed >= (Number(usablePackages[packageCursor].remainLessons) || 0)
+        packageUsed >= usablePackages[packageCursor].available
       ) {
         packageCursor += 1
         packageUsed = 0
@@ -1580,7 +1621,13 @@ const handlers = {
     const profile = await getCoachProfile(user)
     if (!profile) return { needProfile: true, list: [] }
 
-    const bookings = await safeGet('bookings', { where: { coachId: profile._id }, limit: 1000 })
+    const bookings = await safeGet('bookings', {
+      where: {
+        coachId: profile._id,
+        status: _.in(['pending', 'confirmed', 'completed', 'no_show']),
+      },
+      limit: 1000,
+    })
     const studentIds = uniq(bookings.map((b) => b.studentId))
     if (!studentIds.length) return { needProfile: false, list: [] }
 
@@ -1635,6 +1682,17 @@ const handlers = {
     if (!profile) throw new Error('请先完成教练认证')
     const students = await safeGet('students', { where: { _id: payload.id }, limit: 1 })
     if (!students.length) throw new Error('学员不存在')
+
+    // 教练只能查看与自己有约课关系的学员
+    const related = await safeGet('bookings', {
+      where: {
+        coachId: profile._id,
+        studentId: payload.id,
+        status: _.in(['pending', 'confirmed', 'completed', 'no_show']),
+      },
+      limit: 1,
+    })
+    if (!related.length) throw new Error('该学员不在您的名下')
 
     const packages = await safeGet('studentPackages', {
       where: { studentId: payload.id },
@@ -1750,66 +1808,16 @@ const handlers = {
     return { id, status: 'pending' }
   },
 
-  'customer.redeemCoachInvite': async ({ user, payload }) => {
-    const blacklist = await getActiveCoachBlacklist(user._id)
-    if (blacklist) {
-      const untilText = blacklist.until ? dateText(blacklist.until) : '永久'
-      throw new Error(`您已被列入教练黑名单（${untilText}），暂时无法认证`)
-    }
-    const code = String(payload.code || '').trim().toUpperCase()
-    if (!code) throw new Error('请输入邀请码')
-    const invites = await safeGet('inviteCodes', {
-      where: { code, status: 'active' },
-      limit: 1,
-    })
-    const invite = invites[0]
-    if (!invite) throw new Error('邀请码无效或已被使用')
-    if (invite.role !== 'coach') throw new Error('该邀请码不可用于教练认证')
-
-    const name = String(payload.name || user.nickName || '教练').slice(0, 20)
-    const now = new Date()
-    // 管理员认证教练时保留管理员身份，避免被降级
-    if (user.role !== 'admin') {
-      await db.collection('users').doc(user._id).update({ data: { role: 'coach', updatedAt: now } })
-    }
-
-    const existingProfiles = await safeGet('coaches', { where: { userId: user._id }, limit: 1 })
-    let coachId
-    if (existingProfiles.length) {
-      coachId = existingProfiles[0]._id
-      await db.collection('coaches').doc(coachId).update({
-        data: { name, status: 'active', updatedAt: now },
-      })
-    } else {
-      const added = await db.collection('coaches').add({
-        data: {
-          userId: user._id,
-          name,
-          avatar: user.avatarUrl || '',
-          tags: [],
-          intro: '',
-          years: 0,
-          sort: 100,
-          status: 'active',
-          createdAt: now,
-        },
-      })
-      coachId = added._id
-    }
-
-    await db.collection('inviteCodes').doc(invite._id).update({
-      data: { status: 'used', usedBy: user._id, usedAt: now },
-    })
-
-    return { role: user.role === 'admin' ? 'admin' : 'coach', coachId, name }
+  'customer.redeemCoachInvite': async () => {
+    // 旧邀请码认证已停用，教练身份必须通过申请 + 管理员审批获得
+    throw new Error('邀请码认证已停用，请提交教练入驻申请')
   },
-
 
   /* ---------- 管理端：教练 ---------- */
   'admin.coaches': async ({ payload }) => {
     const where = {}
     if (payload.keyword) {
-      where.name = db.RegExp({ regexp: String(payload.keyword).trim(), options: 'i' })
+      where.name = db.RegExp({ regexp: escapeRegExp(payload.keyword).trim(), options: 'i' })
     }
     const list = await safeGet('coaches', { where, orderBy: ['sort', 'asc'], limit: 100 })
     return { list }
@@ -2070,7 +2078,7 @@ const handlers = {
   'admin.students': async ({ payload }) => {
     const where = {}
     if (payload.keyword) {
-      where.name = db.RegExp({ regexp: String(payload.keyword).trim(), options: 'i' })
+      where.name = db.RegExp({ regexp: escapeRegExp(payload.keyword).trim(), options: 'i' })
     }
     if (payload.status) where.status = payload.status
     const list = await safeGet('students', { where, orderBy: ['createdAt', 'desc'], limit: 100 })
@@ -2641,7 +2649,7 @@ const handlers = {
     let list = []
     const keyword = String(payload.keyword || '').trim()
     if (keyword) {
-      const reg = db.RegExp({ regexp: keyword, options: 'i' })
+      const reg = db.RegExp({ regexp: escapeRegExp(keyword), options: 'i' })
       const [byName, byPhone] = await Promise.all([
         safeGet('users', { where: { nickName: reg }, limit: 50 }),
         safeGet('users', { where: { phone: reg }, limit: 50 }),
@@ -2717,19 +2725,9 @@ const handlers = {
     return { userId: targetId, role }
   },
 
-  'admin.createInvite': async ({ user, payload }) => {
-    const role = payload.role === 'admin' ? 'admin' : 'coach'
-    let code = randomCode(6)
-    for (let i = 0; i < 3; i += 1) {
-      const exists = await safeGet('inviteCodes', { where: { code, status: 'active' }, limit: 1 })
-      if (!exists.length) break
-      code = randomCode(6)
-    }
-    const now = new Date()
-    const added = await db.collection('inviteCodes').add({
-      data: { code, role, status: 'active', createdBy: user._id, createdAt: now },
-    })
-    return { id: added._id, code, role }
+  'admin.createInvite': async () => {
+    // 旧邀请码生成已停用，统一走教练申请审批
+    throw new Error('邀请码生成已停用，请让教练提交入驻申请')
   },
 }
 

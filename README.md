@@ -45,7 +45,7 @@ miniprogram/
 cloudfunctions/
 ├── login/                           # openid 换用户
 ├── api/                             # 统一业务接口
-└── init/                            # 建集合、首个管理员、种子数据
+└── init/                            # 建集合、种子数据（需管理员执行）
 docs/setup.md                        # 部署与验收步骤
 ```
 

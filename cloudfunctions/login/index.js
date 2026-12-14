@@ -45,16 +45,7 @@ exports.main = async () => {
     return { code: 403, message: '账号已被停用，请联系场馆' }
   }
 
-  // 全新环境：还没有管理员时，首个登录用户自动成为管理员
-  const admins = await users.where({ role: 'admin' }).limit(1).get()
-  if (!admins.data.length) {
-    const total = await users.count()
-    if (total.total <= 1) {
-      await users.doc(user._id).update({ data: { role: 'admin' } })
-      user.role = 'admin'
-    }
-  }
-
+  // 首个管理员必须由云开发控制台或已有管理员授予，避免空环境被任意用户抢占管理员身份
   delete user.openid
   return { code: 0, data: { user } }
 }
